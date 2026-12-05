@@ -1,0 +1,145 @@
+{
+	"edges": [
+		{
+			"id": "edge_1",
+			"label": "Neutral",
+			"relation": "WasAssociatedWith",
+			"source": "vertex_2",
+			"target": "vertex_1",
+			"value": ""
+		},
+		{
+			"id": "edge_2",
+			"label": "Neutral",
+			"relation": "WasAssociatedWith",
+			"source": "vertex_3",
+			"target": "vertex_1",
+			"value": ""
+		}
+	],
+	"metadata": {
+		"edge_count": 2,
+		"format": "PinGODOT",
+		"timestamp": "2026-12-05T18:37:14",
+		"version": "1.0",
+		"vertex_count": 3
+	},
+	"vertices": [
+		{
+			"attributes": [
+				{
+					"name": "type",
+					"value": "Node2D"
+				},
+				{
+					"name": "name",
+					"value": "Main"
+				},
+				{
+					"name": "prov:type",
+					"value": "prov:Agent"
+				},
+				{
+					"name": "ObjectID",
+					"value": "33386661303"
+				},
+				{
+					"name": "ObjectPosition_X",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Y",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Z",
+					"value": "0.0"
+				},
+				{
+					"name": "score",
+					"value": "0"
+				},
+				{
+					"name": "lives",
+					"value": "3"
+				},
+				{
+					"name": "time_remaining",
+					"value": "45.0"
+				},
+				{
+					"name": "boost_active",
+					"value": "false"
+				},
+				{
+					"name": "game_finished",
+					"value": "false"
+				},
+				{
+					"name": "player_position",
+					"value": "(120.0, 330.0)"
+				}
+			],
+			"date": "1.106",
+			"id": "vertex_1",
+			"label": "Main",
+			"type": "Agent"
+		},
+		{
+			"attributes": [
+				{
+					"name": "method",
+					"value": "collect_coin"
+				},
+				{
+					"name": "prov:type",
+					"value": "prov:Activity"
+				},
+				{
+					"name": "ObjectPosition_X",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Y",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Z",
+					"value": "0.0"
+				}
+			],
+			"date": "1.119",
+			"id": "vertex_2",
+			"label": "Main_collect_coin_invoked",
+			"type": "Activity"
+		},
+		{
+			"attributes": [
+				{
+					"name": "signal",
+					"value": "coin_collected"
+				},
+				{
+					"name": "prov:type",
+					"value": "prov:Activity"
+				},
+				{
+					"name": "ObjectPosition_X",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Y",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Z",
+					"value": "0.0"
+				}
+			],
+			"date": "1.119",
+			"id": "vertex_3",
+			"label": "Main_coin_collected_emitted",
+			"type": "Activity"
+		}
+	]
+}
