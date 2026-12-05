@@ -1,153 +1,141 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>PinGODOT · Gameplay trace explorer</title>
-<style>
-:root { color-scheme: light dark; --accent: #0969da; --border: #8c959f; }
-@media (prefers-color-scheme: dark) { :root { --accent: #79c0ff; } }
-* { box-sizing: border-box; }
-body { margin: 0; font: 1rem/1.55 system-ui, sans-serif; }
-main { max-width: 52rem; margin: auto; padding: 2rem 1.25rem; }
-h1 { font-size: clamp(1.8rem, 6vw, 3rem); line-height: 1.12; }
-a { color: var(--accent); }
-section { border: 1px solid var(--border); border-radius: .65rem; padding: 1rem; margin-block: 1rem; }
-section h2 { margin-top: 0; }
-select, input { display: block; padding: .5rem; font: inherit; max-width: 100%; margin-block: .3rem 1rem; }
-small { display: block; color: CanvasText; opacity: .8; margin-block: .25rem .65rem; }
-#relations { padding-inline-start: 1.4rem; }
-#relations li + li { margin-block-start: .5rem; }
-.vertex-type { color: var(--accent); }
-#vertices { max-height: 19rem; overflow-y: auto; padding: .25rem; display: flex; flex-wrap: wrap; gap: .75rem; }
-button { background: Canvas; color: CanvasText; font: inherit; padding: .55rem .8rem; border: 1px solid var(--border); border-radius: .4rem; cursor: pointer; max-width: 100%; overflow-wrap: anywhere; }
-button[aria-pressed="true"],button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.detail { overflow-wrap: anywhere; }
-dt { font-weight: 600; }
-dd { margin: 0 0 .5rem; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Play an instrumented Godot game and inspect the provenance graph it generates with PinGODOT.">
+  <title>PinGODOT · Gameplay Provenance</title>
+  <link rel="icon" href="play/index.icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="explorer.mjs"></script>
 </head>
 <body>
-<main>
-<a href="https://github.com/Davidlopes99/PinGODOT-Showcase">PinGODOT case study</a>
-<h1>Explore a gameplay trace</h1>
-<p>Compare two JSON traces captured from the official Godot sample. Select a vertex to inspect its attributes and follow its relationships.</p>
-<label for="trace">Gameplay scenario</label>
-<select id="trace">
-  <option value="coin-collection.json">Single coin</option>
-  <option value="round-trace.json">Seven coins, damage, power-up and win</option>
-</select>
-<small id="scenario"></small>
-<p id="status" role="status">Loading exported trace…</p>
-<section aria-labelledby="vertex-heading"><h2 id="vertex-heading">Vertices</h2><label for="vertex-search">Filter vertices</label><input id="vertex-search" type="search" placeholder="Search by event or type"><div id="vertices"></div></section>
-<section class="detail" aria-labelledby="detail-heading"><h2 id="detail-heading">Vertex details</h2><div aria-live="polite" id="details"></div></section>
-<footer><a id="download" href="coin-collection.json">Open exported JSON</a> · <a href="https://github.com/gems-uff/ping/tree/master/Godot">Official UFF implementation</a></footer>
-</main>
-<script>
-'use strict';
-const status = document.getElementById('status');
-const nodes = document.getElementById('vertices');
-const details = document.getElementById('details');
-function append(parent, tag, value) {
-  const element = document.createElement(tag);
-  element.textContent = value;
-  parent.append(element);
-  return element;
-}
-const trace = document.getElementById('trace');
-const search = document.getElementById('vertex-search');
-const scenario = document.getElementById('scenario');
-const download = document.getElementById('download');
-let abortLoad;
-let activeGraph;
-let selectedId;
+  <a class="skip" href="#explorer">Skip to trace explorer</a>
+  <header class="top">
+    <a class="brand" href="./">PinGODOT</a>
+    <nav aria-label="Project navigation">
+      <a href="#explorer">Trace explorer</a>
+      <a href="#play">Play</a>
+      <a href="https://github.com/Davidlopes99/PinGODOT-Showcase#readme">Case study</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="intro-title">
+      <div>
+        <p class="context">Provenance in Games · UFF</p>
+        <h1 id="intro-title">Gameplay provenance<br>in Godot</h1>
+        <p>Trace how gameplay actions, signals, and game objects connect. Explore an exported session or play the instrumented Godot sample and inspect the trace it captures.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#explorer">Explore a trace</a>
+          <a href="#play">Play the sample <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <figure>
+        <img src="demo-capture.png" alt="Godot's coin collector game after a coin collection, with the score and remaining lives on screen" width="900" height="600">
+        <figcaption>Official Godot sample running on Windows.</figcaption>
+      </figure>
+    </section>
 
-function renderGraph() {
-  const graph = activeGraph;
-  if (!graph) return;
-  const byId = new Map(graph.vertices.map(vertex => [vertex.id, vertex]));
-  const query = search.value.trim().toLowerCase();
-  const filtered = graph.vertices.filter(vertex => (vertex.label + ' ' + vertex.type).toLowerCase().includes(query));
-  nodes.replaceChildren();
-  details.replaceChildren();
-  for (const vertex of filtered) {
-    const button = append(nodes, 'button', vertex.label + ' · ' + vertex.type);
-    button.type = 'button';
-    button.setAttribute('aria-pressed', String(vertex.id === selectedId));
-    button.addEventListener('click', () => {
-      selectedId = vertex.id;
-      for (const node of nodes.children) node.setAttribute('aria-pressed', String(node === button));
-      showDetails(vertex);
-    });
-  }
-  status.textContent = graph.vertices.length + ' vertices · ' + graph.edges.length + ' relationships'
-    + (query ? ' · ' + filtered.length + ' matching vertices' : '');
-  const selected = byId.get(selectedId);
-  if (selected) showDetails(selected);
+    <section id="explorer" class="stack" aria-labelledby="explorer-title">
+      <div class="section-head">
+        <div><h2 id="explorer-title">Trace explorer</h2>
+        <p>Follow relationships in either direction and step through the timestamps recorded by Godot.</p></div>
+        <div class="files">
+          <label class="upload" for="import-file">Import JSON</label>
+          <input type="file" id="import-file" accept=".json,application/json">
+          <a id="download" href="coin-collection.json" download>Download JSON</a>
+        </div>
+      </div>
 
-  function showDetails(vertex) {
-    details.replaceChildren();
-    append(details, 'h3', vertex.label);
-    append(details, 'p', vertex.type + ' · ' + vertex.id);
-    const attributes = append(details, 'dl', '');
-    for (const attribute of vertex.attributes) {
-      append(attributes, 'dt', attribute.name);
-      append(attributes, 'dd', attribute.value);
-    }
-    append(details, 'h3', 'Relationships');
-    const list = append(details, 'ul', '');
-    list.id = 'relations';
-    const related = graph.edges.filter(edge => edge.source === vertex.id || edge.target === vertex.id);
-    if (!related.length) append(list, 'li', 'No relationships in this capture.');
-    for (const edge of related) {
-      const item = append(list, 'li', byId.get(edge.source).label + ' → ' + edge.relation + ' → ' + byId.get(edge.target).label);
-      const neighbor = byId.get(edge.source === vertex.id ? edge.target : edge.source);
-      const button = append(item, 'button', 'Inspect ' + neighbor.label);
-      button.type = 'button';
-      button.addEventListener('click', () => {
-        selectedId = neighbor.id;
-        renderGraph();
-        details.tabIndex = -1;
-        details.focus();
-      });
-    }
-  }
-}
+      <div class="surface">
+        <div class="source-row">
+          <div><label for="trace">Trace source</label>
+          <select id="trace">
+            <option value="coin-collection.json">Single coin</option>
+            <option value="round-trace.json">Seven coins, damage, power-up and win</option>
+          </select></div>
+          <p id="status" role="status">Loading exported trace…</p>
+        </div>
+        <p class="scenario" id="scenario"></p>
+        <p id="notice" role="alert" hidden></p>
+      </div>
 
-async function loadTrace() {
-  abortLoad?.abort();
-  const current = new AbortController();
-  abortLoad = current;
-  const path = trace.value;
-  download.href = path;
-  activeGraph = null;
-  nodes.replaceChildren();
-  details.replaceChildren();
-  status.textContent = 'Loading exported trace…';
-  scenario.textContent = path === 'coin-collection.json'
-    ? 'One invocation of the coin-collection handler.'
-    : 'Controlled run: seven coin collections, one damage event, one power-up and the resulting win. Gameplay handlers were invoked from a Godot script.';
-  try {
-    const response = await fetch(path, { signal: current.signal });
-    if (!response.ok) throw new Error('Trace failed to load');
-    const graph = await response.json();
-    if (current.signal.aborted) return;
-    const ids = new Set(graph.vertices.map(vertex => vertex.id));
-    if (graph.edges.some(edge => !ids.has(edge.source) || !ids.has(edge.target))) throw new Error('Dangling edge');
-    activeGraph = graph;
-    selectedId = graph.vertices[0]?.id;
-    renderGraph();
-  } catch {
-    if (!current.signal.aborted) status.textContent = 'The trace could not be loaded. Try opening the exported JSON.';
-  }
-}
+      <div class="explorer-grid">
+        <div class="workspace">
+          <section class="surface graph-panel" aria-labelledby="graph-title">
+            <div class="bar">
+              <h3 id="graph-title">Provenance graph</h3>
+              <div class="tools" aria-label="Graph view controls">
+                <button id="minus" type="button" aria-label="Zoom out">−</button>
+                <output id="zoom-level" aria-label="Zoom level">100%</output>
+                <button id="plus" type="button" aria-label="Zoom in">+</button>
+                <button id="fit" type="button">Fit</button>
+              </div>
+            </div>
+            <canvas id="graph" tabindex="0" role="img" aria-label="Provenance graph. Use the vertex and relationship lists to select items." aria-describedby="graph-help"></canvas>
+            <div class="graph-footer">
+              <ul class="legend" aria-label="Vertex types">
+                <li><span class="agent" aria-hidden="true"></span>Agent</li>
+                <li><span class="activity" aria-hidden="true"></span>Activity</li>
+                <li><span class="entity" aria-hidden="true"></span>Entity</li>
+              </ul>
+              <p id="graph-help">Drag to pan. Pinch or use +/− to zoom. Arrow keys pan when focused.</p>
+            </div>
+          </section>
+          <section class="surface timeline-panel" aria-labelledby="timeline-title">
+            <div class="bar">
+              <h3 id="timeline-title">Event timeline</h3>
+              <div class="tools">
+                <button id="previous" type="button" aria-label="Previous event">←</button>
+                <button id="next" type="button" aria-label="Next event">→</button>
+              </div>
+            </div>
+            <p id="time-summary" aria-live="polite"></p>
+            <input id="time-slider" type="range" min="0" max="0" value="0" aria-label="Visible events">
+            <p class="muted" id="time-caption">Times are elapsed seconds recorded by the engine.</p>
+          </section>
+        </div>
 
-search.addEventListener('input', renderGraph);
-trace.addEventListener('change', loadTrace);
-void loadTrace();
+        <div class="inspection">
+          <section class="surface list-panel" aria-labelledby="vertex-title">
+            <h3 id="vertex-title">Vertices</h3>
+            <label for="vertex-search">Filter by label, type, or ID</label>
+            <input id="vertex-search" type="search" placeholder="e.g. coin collected" autocomplete="off">
+            <p id="matches" class="muted"></p>
+            <ul id="vertices" class="vertex-list"></ul>
+            <button id="more" type="button" hidden>Show more</button>
+          </section>
+          <section class="surface details-panel" aria-labelledby="detail-heading">
+            <h3 id="detail-heading">Selection</h3>
+            <div id="details"></div>
+          </section>
+        </div>
+      </div>
+    </section>
 
-</script>
+    <section id="play" class="surface play-panel" aria-labelledby="play-title">
+      <div class="section-head">
+        <div>
+          <p class="context">Godot 4.6 Web export</p>
+          <h2 id="play-title">Play the instrumented sample</h2>
+          <p>Collect coins, then open the trace exported by the running game. Use WASD or the arrow keys, or touch and hold on the playfield to move. Press R to restart, or tap after the round ends.</p>
+        </div>
+        <div class="hero-actions">
+          <button id="start-game" class="primary" type="button">Load game</button>
+          <button id="inspect-live" type="button" disabled>Inspect live trace</button>
+        </div>
+      </div>
+      <p id="game-status" role="status">The game loads on request (about 36 MiB of engine files before compression). It requires WebGL 2 and WebAssembly.</p>
+      <div id="game-frame"></div>
+      <p class="muted">The sample runs locally in your browser. PinGODOT exports the session and the page receives the JSON from the game. The trace is kept in memory until you close or reload the page.</p>
+      <p class="credits"><a href="https://github.com/gems-uff/ping/tree/4c6d6fc9447a1f6ce6e521c7dbc4da237a17fc2f/Godot/example/teste-pingodot">Upstream Godot sample</a> · <a href="play/LICENSE-PinG.txt">PinG license</a> · <a href="play/LICENSE-Godot.txt">Godot license</a> · <a href="play/COPYRIGHT-Godot.txt">Godot third-party notices</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <span>David Lopes · Undergraduate research at Universidade Federal Fluminense</span>
+    <a href="https://github.com/gems-uff/ping/pull/6">Merged contribution</a>
+    <a href="https://gems-uff.github.io/ping/">Institutional project</a>
+  </footer>
 </body>
 </html>
-

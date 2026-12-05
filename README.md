@@ -1,72 +1,92 @@
-# PinGODOT
+# PinGODOT Showcase
 
 **Gameplay provenance in Godot 4**  
 David Lopes · Undergraduate research in Computer Science · Universidade Federal Fluminense (UFF)
 
-[Official Godot implementation](https://github.com/gems-uff/ping/tree/master/Godot) · [Merged contribution](https://github.com/gems-uff/ping/pull/6) · [Institutional project page](https://gems-uff.github.io/ping/)
+[Play the sample and explore its traces](https://davidlopes99.github.io/PinGODOT-Showcase/) · [Official Godot implementation](https://github.com/gems-uff/ping/tree/master/Godot) · [Merged contribution](https://github.com/gems-uff/ping/pull/6) · [Institutional project](https://gems-uff.github.io/ping/)
 
 ## The research problem
 
-A game event log records what happened. Understanding an outcome also requires tracing which game objects, actions, and state changes were related. **Provenance in Games (PinG)** models those relationships as a graph so researchers and developers can inspect a gameplay session after it ends.
+After a gameplay session, a timestamped event log can tell you that a coin was collected. Provenance connects that event to the instrumented method, the emitted signal, and the game object that took part. Researchers and developers can use the graph to investigate gameplay outcomes, debug event sequences, and inspect what their instrumentation actually captures.
 
-## My contribution
+## Try a real session
 
-I co-initiated the Godot implementation with Prof. Troy Costa Kohwalter as part of my undergraduate research at UFF. My [integration commit](https://github.com/gems-uff/ping/commit/4c6d6fc9447a1f6ce6e521c7dbc4da237a17fc2f), merged through [UFF pull request #6](https://github.com/gems-uff/ping/pull/6), adds the GDScript provenance core, the PinGODOT Manager editor addon, and a sample project that exercises the integration. The commit and pull request show the scope of my contribution.
+1. Open the [showcase](https://davidlopes99.github.io/PinGODOT-Showcase/#play) and select **Load game**.
+2. Move with WASD or the arrow keys. On touch screens, touch and hold the playfield. Collect a coin, then select **Inspect live trace**.
+3. Search for `coin collected`, select the matching activity, and follow its relationship to the scene agent. Step back in the timeline to see how the visible graph changes.
 
-The broader PinG framework was initiated by Troy Costa Kohwalter, Leonardo Gresta Paulino Murta, and Esteban Walter Gonzalez Clua. Its Unity and replay work has separately credited contributors. See the [official team and contributor list](https://gems-uff.github.io/ping/#team) and the [upstream license](https://github.com/gems-uff/ping/blob/master/LICENSE).
+The Web build runs the [official coin-collector sample](https://github.com/gems-uff/ping/tree/4c6d6fc9447a1f6ce6e521c7dbc4da237a17fc2f/Godot/example/teste-pingodot) and its original GDScript capture components. A small Showcase adapter adds touch movement and passes the exact JSON written by `ProvenanceExporter` from the game iframe to the explorer. The explorer displays the latest snapshot when requested and can download it as JSON.
 
-## How it works
+![The Showcase graph and inspector displaying a relationship from the real seven-coin trace](explorer-capture.png)
+
+| Recorded scenario | Export |
+| --- | --- |
+| One invocation of the coin-collection handler | [3 vertices, 2 relationships](coin-collection.json) |
+| Seven coin collections, damage, a power-up, and the resulting win | [21 vertices, 20 relationships](round-trace.json) |
+
+The bundled recordings were captured through controlled handler calls in the official Godot scene. The playable sample captures events from the visitor's own gameplay. These graph sizes describe functional checks of the sample.
+
+## Contribution and ownership
+
+I co-initiated the Godot implementation with Prof. Troy Costa Kohwalter during undergraduate research at UFF. My [integration commit](https://github.com/gems-uff/ping/commit/4c6d6fc9447a1f6ce6e521c7dbc4da237a17fc2f), merged through [UFF pull request #6](https://github.com/gems-uff/ping/pull/6), adds the GDScript provenance core, the PinGODOT Manager editor addon, and the sample project. The diff identifies the files and implementation scope. This repository is my personal research showcase and includes a separate browser explorer and Web export adapter.
+
+The broader Provenance in Games (PinG) framework was initiated by Troy Costa Kohwalter, Leonardo Gresta Paulino Murta, and Esteban Walter Gonzalez Clua. The team credits Unity and replay work separately. See the [institutional team and contributors](https://gems-uff.github.io/ping/#team).
+
+## Architecture
 
 ```mermaid
 flowchart LR
-    Scene["Godot gameplay scene"] --> Collector["AutoCollector<br/>Properties, signals and instrumented methods"]
-    Collector --> Graph["ProvenanceController<br/>Agents, activities, entities and relationships"]
-    Graph --> JSON["ProvenanceExporter<br/>JSON serialization and import"]
-    JSON --> Viewer["Manager graph visualizer<br/>Timeline and causal neighborhood"]
+    Scene["Godot sample scene"] --> Collector["AutoCollector<br/>Configured signals, methods and properties"]
+    Collector --> Core["ProvenanceController<br/>Agents, Activities, Entities and edges"]
+    Core --> Export["ProvenanceExporter<br/>PinGODOT JSON"]
+    Export --> Manager["Godot Manager<br/>Native graph inspection"]
+    Export --> Bridge["Web adapter<br/>Same-origin postMessage"]
+    Bridge --> Explorer["Browser explorer<br/>Time, graph and selection"]
+    File["Local JSON file"] --> Explorer
 ```
 
-| Engineering challenge | Implementation |
+| Design choice | Why it matters |
 | --- | --- |
-| Make capture reusable across scenes | The [Manager addon](https://github.com/gems-uff/ping/tree/master/Godot/addons/PinGODOT_manager) configures which properties, signals, interactions, and instrumented methods to record. Capture coverage follows that configuration. |
-| Preserve relationships for offline analysis | The [GDScript core](https://github.com/gems-uff/ping/tree/master/Godot/PinGODOT) represents typed vertices and edges and exports them as JSON. The exporter validates the graph structure when importing. |
-| Make dense traces easier to inspect | The Godot editor visualizer supports temporal navigation, aggregation of repeated activities, and highlighting of a selected node's causal neighborhood. |
+| Configurable capture | The [Manager addon](https://github.com/gems-uff/ping/tree/master/Godot/addons/PinGODOT_manager) defines what the collector records. The trace covers that instrumentation. |
+| Typed graph and JSON | The [GDScript core](https://github.com/gems-uff/ping/tree/master/Godot/PinGODOT) preserves the directed relationship endpoints and attribute data for offline investigation. |
+| Browser inspection | The Showcase validates IDs and endpoints, groups connected components for display, and highlights selected relations. The timeline orders elapsed timestamps and preserves export order when timestamps tie. |
 
-## Real example and validation
+## Verification and limits
 
-**[Open the interactive trace explorer](https://davidlopes99.github.io/PinGODOT-Showcase/)** to inspect the exported vertices, attributes, and relationships in your browser.
+- The parser and layout tests exercise the real exports, invalid input, timestamp ties, and a synthetic graph with **5,000 vertices and 20,000 relationships**. The browser tests also import and inspect a **1,000-vertex, 4,000-relationship** synthetic graph. These tests check behavior and do not benchmark Godot capture performance.
+- The viewer handles JSON locally, with an **8 MiB** file limit and up to **5,000 vertices and 20,000 relationships**. If a vertex has no valid elapsed timestamp, it remains visible as the timeline moves. The graph can be explored through its text lists as well as the canvas.
+- The Web build needs WebAssembly and WebGL 2. The engine downloads when the visitor starts the game. The browser retains the live trace in memory during the page session. Download the JSON to keep it.
+- The [PinG MIT license](play/LICENSE-PinG.txt), [Godot license](play/LICENSE-Godot.txt), and [Godot third-party notices](play/COPYRIGHT-Godot.txt) accompany the generated Web files.
 
-![Coin-collector sample running in Godot 4.6 after one coin collection](demo-capture.png)
+## Reproduce locally
 
-This capture is from the official coin-collector sample running in Godot 4.6 on Windows after its coin-collection handler was invoked once. The accompanying [JSON export](coin-collection.json) contains the scene agent, the instrumented `collect_coin` call, and the `coin_collected` signal. The check resolved every exported edge endpoint to a vertex.
-
-| Check | Observed result |
-| --- | --- |
-| Godot project import and scene execution | Completed on Godot 4.6 on Windows |
-| Single coin-collection trace | 3 vertices and 2 edges |
-| References from edges to vertices | All endpoints resolved |
-
-Those counts describe one functional verification run. I have no verified PinGODOT benchmark for runtime overhead, throughput, or frame time to report here.
-
-**Reproduce manually.** Download the [official sample](https://github.com/gems-uff/ping/tree/master/Godot/example/teste-pingodot), import its `project.godot` in Godot 4.6, and press **F5**. Move using WASD or the arrow keys and collect a coin. The sample exports to `user://manager_test_collection.json`. Load the export with PinGODOT Manager to inspect the graph. For the single-event check, use [smoke_test.gd](smoke_test.gd) from the sample project's root after importing it:
+To serve the static explorer and run its checks:
 
 ```sh
-godot --headless --editor --import --quit
-godot --headless --script res://smoke_test.gd
+npm ci
+npm test
+npx playwright install chromium
+npm run test:browser
+node scripts/serve.mjs
 ```
 
-### Controlled gameplay scenario
+Open `http://127.0.0.1:4182` for the local site. On Linux, add `--with-deps` when installing Chromium if system dependencies are missing.
 
-The trace explorer also includes a [second JSON export](round-trace.json) with seven coin collections, one damage event, one power-up, and the resulting win. A [capture script](capture_round.gd) drove the official sample scene by calling its gameplay handlers, then checked the exported edge endpoints. The export contains 21 vertices and 20 relationships.
+To reproduce the Web build, use Python 3.12 and Godot 4.6 with its official export templates. The staging script checks out the sample files from the exact upstream commit into a fresh local directory and applies only the browser adapter. Use an absolute path for the export destination.
 
-To reproduce it, place the capture script in the official sample project root. Import the project, then run `godot --headless --script res://capture_round.gd`. The script writes `round-trace.json` to the sample project root. The event counts describe the captured scenario.
+```sh
+git clone https://github.com/gems-uff/ping.git ../ping-upstream
+python scripts/stage_web_game.py ../ping-upstream ../ping-web
+godot --headless --path ../ping-web --editor --import --quit
+godot --headless --path ../ping-web --export-release Web "$PWD/play/index.html"
+```
 
-## Related publications
+For native captures, copy [smoke_test.gd](smoke_test.gd) or [capture_round.gd](capture_round.gd) into the official sample project after importing it. Run the chosen script with `godot --headless --script res://<script>` from that project. The sample also exports `user://manager_test_collection.json` when running interactively.
+
+## Related research
 
 These publications document earlier work in the PinG research program.
 
 - Kohwalter, Clua, and Murta. [Provenance in Games](https://profs.ic.uff.br/~troy/papers/2012_SBGames_PinG.pdf), SBGames, 2012. Introduces the PinG framework.
-- [Capturing Game Telemetry with Provenance](https://ieeexplore.ieee.org/abstract/document/8400319), IEEE. Describes earlier automated capture in the research program.
-- [Understanding game sessions through provenance](https://www.sciencedirect.com/science/article/pii/S1875952118300132), *Entertainment Computing*. Explores how provenance supports gameplay analysis.
-
-The implementation, issue tracker, and complete project history live in the [official UFF repository](https://github.com/gems-uff/ping).
-
+- [Capturing Game Telemetry with Provenance](https://ieeexplore.ieee.org/abstract/document/8400319), IEEE. Describes automated provenance capture in earlier PinG work.
+- [Understanding game sessions through provenance](https://www.sciencedirect.com/science/article/pii/S1875952118300132), *Entertainment Computing*. Explores provenance-based gameplay analysis.
