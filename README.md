@@ -33,6 +33,8 @@ flowchart LR
 
 ## Real example and validation
 
+**[Open the interactive trace explorer](https://davidlopes99.github.io/PinGODOT-Showcase/)** to inspect the exported vertices, attributes, and relationships in your browser.
+
 ![Coin-collector sample running in Godot 4.6 after one coin collection](demo-capture.png)
 
 This capture is from the official coin-collector sample running in Godot 4.6 on Windows after its coin-collection handler was invoked once. The accompanying [JSON export](coin-collection.json) contains the scene agent, the instrumented `collect_coin` call, and the `coin_collected` signal. The check resolved every exported edge endpoint to a vertex.

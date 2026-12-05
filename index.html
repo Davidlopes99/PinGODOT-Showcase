@@ -1,1 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>PinGODOT · Gameplay trace explorer</title>
+<style>
+:root { color-scheme: light dark; --accent: #0969da; --border: #8c959f; }
+@media (prefers-color-scheme: dark) { :root { --accent: #79c0ff; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 1rem/1.55 system-ui, sans-serif; }
+main { max-width: 52rem; margin: auto; padding: 2rem 1.25rem; }
+h1 { font-size: clamp(1.8rem, 6vw, 3rem); line-height: 1.12; }
+a { color: var(--accent); }
+section { border: 1px solid var(--border); border-radius: .65rem; padding: 1rem; margin-block: 1rem; }
+section h2 { margin-top: 0; }
+#vertices { display: flex; flex-wrap: wrap; gap: .75rem; }
+button { background: Canvas; color: CanvasText; font: inherit; padding: .55rem .8rem; border: 1px solid var(--border); border-radius: .4rem; cursor: pointer; max-width: 100%; overflow-wrap: anywhere; }
+button[aria-pressed="true"],button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.detail { overflow-wrap: anywhere; }
+dt { font-weight: 600; }
+dd { margin: 0 0 .5rem; }
+</style>
+</head>
+<body>
+<main>
+<a href="https://github.com/Davidlopes99/PinGODOT-Showcase">PinGODOT case study</a>
+<h1>Explore a gameplay trace</h1>
+<p>This trace comes from one coin collection in the official Godot sample. Select a vertex to inspect its attributes and relationships.</p>
+<p id="status" role="status">Loading exported trace…</p>
+<section aria-labelledby="vertex-heading"><h2 id="vertex-heading">Vertices</h2><div id="vertices"></div></section>
+<section class="detail" aria-labelledby="detail-heading"><h2 id="detail-heading">Vertex details</h2><div aria-live="polite" id="details"></div></section>
+<footer><a href="coin-collection.json">View original JSON</a> · <a href="https://github.com/gems-uff/ping/tree/master/Godot">Official UFF implementation</a></footer>
+</main>
+<script>
+'use strict';
+const status = document.getElementById('status');
+const nodes = document.getElementById('vertices');
+const details = document.getElementById('details');
+function append(parent, tag, value) {
+  const element = document.createElement(tag);
+  element.textContent = value;
+  parent.append(element);
+  return element;
+}
+async function loadTrace() {
+  const response = await fetch('./coin-collection.json');
+  if (!response.ok) throw new Error('Could not load the trace');
+  const graph = await response.json();
+  const vertices = new Map(graph.vertices.map(vertex => [vertex.id, vertex]));
+  const buttons = new Map();
+  status.textContent = graph.vertices.length + ' vertices · ' + graph.edges.length + ' relationships';
+
+  function show(vertex) {
+    for (const [id, button] of buttons) button.setAttribute('aria-pressed', String(id === vertex.id));
+    details.replaceChildren();
+    append(details, 'h3', vertex.label);
+    append(details, 'p', vertex.type + ' · ' + vertex.id);
+    const attributes = append(details, 'dl', '');
+    for (const attribute of vertex.attributes) {
+      append(attributes, 'dt', attribute.name);
+      append(attributes, 'dd', attribute.value);
+    }
+    append(details, 'h3', 'Relationships');
+    const list = append(details, 'ul', '');
+    for (const edge of graph.edges.filter(edge => edge.source === vertex.id || edge.target === vertex.id)) {
+      append(list, 'li', vertices.get(edge.source).label + ' → ' + edge.relation + ' → ' + vertices.get(edge.target).label);
+    }
+  }
+
+  for (const vertex of graph.vertices) {
+    const button = append(nodes, 'button', vertex.label + ' · ' + vertex.type);
+    button.type = 'button';
+    button.addEventListener('click', () => show(vertex));
+    buttons.set(vertex.id, button);
+  }
+  if (graph.vertices.length) show(graph.vertices[0]);
+}
+loadTrace().catch(() => { status.textContent = 'The trace could not be loaded. Try opening the original JSON.'; });
+</script>
+</body>
+</html>
 
