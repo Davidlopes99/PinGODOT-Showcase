@@ -1,0 +1,793 @@
+{
+	"edges": [
+		{
+			"id": "edge_1",
+			"label": "Neutral",
+			"relation": "WasAssociatedWith",
+			"source": "vertex_2",
+			"target": "vertex_1",
+			"value": ""
+		},
+		{
+			"id": "edge_2",
+			"label": "Neutral",
+			"relation": "WasAssociatedWith",
+			"source": "vertex_3",
+			"target": "vertex_1",
+			"value": ""
+		},
+		{
+			"id": "edge_3",
+			"label": "Neutral",
+			"relation": "WasAssociatedWith",
+			"source": "vertex_4",
+			"target": "vertex_1",
+			"value": ""
+		},
+		{
+			"id": "edge_4",
+			"label": "Neutral",
+			"relation": "WasAssociatedWith",
+			"source": "vertex_5",
+			"target": "vertex_1",
+			"value": ""
+		},
+		{
+			"id": "edge_5",
+			"label": "Neutral",
+			"relation": "WasAssociatedWith",
+			"source": "vertex_6",
+			"target": "vertex_1",
+			"value": ""
+		},
+		{
+			"id": "edge_6",
+			"label": "Neutral",
+			"relation": "WasAssociatedWith",
+			"source": "vertex_7",
+			"target": "vertex_1",
+			"value": ""
+		},
+		{
+			"id": "edge_7",
+			"label": "Neutral",
+			"relation": "WasAssociatedWith",
+			"source": "vertex_8",
+			"target": "vertex_1",
+			"value": ""
+		},
+		{
+			"id": "edge_8",
+			"label": "Neutral",
+			"relation": "WasAssociatedWith",
+			"source": "vertex_9",
+			"target": "vertex_1",
+			"value": ""
+		},
+		{
+			"id": "edge_9",
+			"label": "Neutral",
+			"relation": "WasAssociatedWith",
+			"source": "vertex_10",
+			"target": "vertex_1",
+			"value": ""
+		},
+		{
+			"id": "edge_10",
+			"label": "Neutral",
+			"relation": "WasAssociatedWith",
+			"source": "vertex_11",
+			"target": "vertex_1",
+			"value": ""
+		},
+		{
+			"id": "edge_11",
+			"label": "Neutral",
+			"relation": "WasAssociatedWith",
+			"source": "vertex_12",
+			"target": "vertex_1",
+			"value": ""
+		},
+		{
+			"id": "edge_12",
+			"label": "Neutral",
+			"relation": "WasAssociatedWith",
+			"source": "vertex_13",
+			"target": "vertex_1",
+			"value": ""
+		},
+		{
+			"id": "edge_13",
+			"label": "Neutral",
+			"relation": "WasAssociatedWith",
+			"source": "vertex_14",
+			"target": "vertex_1",
+			"value": ""
+		},
+		{
+			"id": "edge_14",
+			"label": "Neutral",
+			"relation": "WasAssociatedWith",
+			"source": "vertex_15",
+			"target": "vertex_1",
+			"value": ""
+		},
+		{
+			"id": "edge_15",
+			"label": "Neutral",
+			"relation": "WasAssociatedWith",
+			"source": "vertex_16",
+			"target": "vertex_1",
+			"value": ""
+		},
+		{
+			"id": "edge_16",
+			"label": "Neutral",
+			"relation": "WasAssociatedWith",
+			"source": "vertex_17",
+			"target": "vertex_1",
+			"value": ""
+		},
+		{
+			"id": "edge_17",
+			"label": "Neutral",
+			"relation": "WasAssociatedWith",
+			"source": "vertex_18",
+			"target": "vertex_1",
+			"value": ""
+		},
+		{
+			"id": "edge_18",
+			"label": "Neutral",
+			"relation": "WasAssociatedWith",
+			"source": "vertex_19",
+			"target": "vertex_1",
+			"value": ""
+		},
+		{
+			"id": "edge_19",
+			"label": "Neutral",
+			"relation": "WasAssociatedWith",
+			"source": "vertex_20",
+			"target": "vertex_1",
+			"value": ""
+		},
+		{
+			"id": "edge_20",
+			"label": "Neutral",
+			"relation": "WasAssociatedWith",
+			"source": "vertex_21",
+			"target": "vertex_1",
+			"value": ""
+		}
+	],
+	"metadata": {
+		"edge_count": 20.0,
+		"format": "PinGODOT",
+		"timestamp": "2026-12-05T21:03:13",
+		"version": "1.0",
+		"vertex_count": 21.0
+	},
+	"vertices": [
+		{
+			"attributes": [
+				{
+					"name": "type",
+					"value": "Node2D"
+				},
+				{
+					"name": "name",
+					"value": "Main"
+				},
+				{
+					"name": "prov:type",
+					"value": "prov:Agent"
+				},
+				{
+					"name": "ObjectID",
+					"value": "32765904309"
+				},
+				{
+					"name": "ObjectPosition_X",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Y",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Z",
+					"value": "0.0"
+				},
+				{
+					"name": "score",
+					"value": "0"
+				},
+				{
+					"name": "lives",
+					"value": "3"
+				},
+				{
+					"name": "time_remaining",
+					"value": "45.0"
+				},
+				{
+					"name": "boost_active",
+					"value": "false"
+				},
+				{
+					"name": "game_finished",
+					"value": "false"
+				},
+				{
+					"name": "player_position",
+					"value": "(120.0, 330.0)"
+				}
+			],
+			"date": "0.267",
+			"id": "vertex_1",
+			"label": "Main",
+			"type": "Agent"
+		},
+		{
+			"attributes": [
+				{
+					"name": "method",
+					"value": "collect_coin"
+				},
+				{
+					"name": "prov:type",
+					"value": "prov:Activity"
+				},
+				{
+					"name": "ObjectPosition_X",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Y",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Z",
+					"value": "0.0"
+				}
+			],
+			"date": "0.283",
+			"id": "vertex_2",
+			"label": "Main_collect_coin_invoked",
+			"type": "Activity"
+		},
+		{
+			"attributes": [
+				{
+					"name": "signal",
+					"value": "coin_collected"
+				},
+				{
+					"name": "prov:type",
+					"value": "prov:Activity"
+				},
+				{
+					"name": "ObjectPosition_X",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Y",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Z",
+					"value": "0.0"
+				}
+			],
+			"date": "0.283",
+			"id": "vertex_3",
+			"label": "Main_coin_collected_emitted",
+			"type": "Activity"
+		},
+		{
+			"attributes": [
+				{
+					"name": "method",
+					"value": "take_damage"
+				},
+				{
+					"name": "prov:type",
+					"value": "prov:Activity"
+				},
+				{
+					"name": "ObjectPosition_X",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Y",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Z",
+					"value": "0.0"
+				}
+			],
+			"date": "0.283",
+			"id": "vertex_4",
+			"label": "Main_take_damage_invoked",
+			"type": "Activity"
+		},
+		{
+			"attributes": [
+				{
+					"name": "signal",
+					"value": "player_damaged"
+				},
+				{
+					"name": "prov:type",
+					"value": "prov:Activity"
+				},
+				{
+					"name": "ObjectPosition_X",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Y",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Z",
+					"value": "0.0"
+				}
+			],
+			"date": "0.283",
+			"id": "vertex_5",
+			"label": "Main_player_damaged_emitted",
+			"type": "Activity"
+		},
+		{
+			"attributes": [
+				{
+					"name": "method",
+					"value": "collect_powerup"
+				},
+				{
+					"name": "prov:type",
+					"value": "prov:Activity"
+				},
+				{
+					"name": "ObjectPosition_X",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Y",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Z",
+					"value": "0.0"
+				}
+			],
+			"date": "0.288",
+			"id": "vertex_6",
+			"label": "Main_collect_powerup_invoked",
+			"type": "Activity"
+		},
+		{
+			"attributes": [
+				{
+					"name": "signal",
+					"value": "powerup_collected"
+				},
+				{
+					"name": "prov:type",
+					"value": "prov:Activity"
+				},
+				{
+					"name": "ObjectPosition_X",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Y",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Z",
+					"value": "0.0"
+				}
+			],
+			"date": "0.288",
+			"id": "vertex_7",
+			"label": "Main_powerup_collected_emitted",
+			"type": "Activity"
+		},
+		{
+			"attributes": [
+				{
+					"name": "method",
+					"value": "collect_coin"
+				},
+				{
+					"name": "prov:type",
+					"value": "prov:Activity"
+				},
+				{
+					"name": "ObjectPosition_X",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Y",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Z",
+					"value": "0.0"
+				}
+			],
+			"date": "0.294",
+			"id": "vertex_8",
+			"label": "Main_collect_coin_invoked",
+			"type": "Activity"
+		},
+		{
+			"attributes": [
+				{
+					"name": "signal",
+					"value": "coin_collected"
+				},
+				{
+					"name": "prov:type",
+					"value": "prov:Activity"
+				},
+				{
+					"name": "ObjectPosition_X",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Y",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Z",
+					"value": "0.0"
+				}
+			],
+			"date": "0.294",
+			"id": "vertex_9",
+			"label": "Main_coin_collected_emitted",
+			"type": "Activity"
+		},
+		{
+			"attributes": [
+				{
+					"name": "method",
+					"value": "collect_coin"
+				},
+				{
+					"name": "prov:type",
+					"value": "prov:Activity"
+				},
+				{
+					"name": "ObjectPosition_X",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Y",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Z",
+					"value": "0.0"
+				}
+			],
+			"date": "0.299",
+			"id": "vertex_10",
+			"label": "Main_collect_coin_invoked",
+			"type": "Activity"
+		},
+		{
+			"attributes": [
+				{
+					"name": "signal",
+					"value": "coin_collected"
+				},
+				{
+					"name": "prov:type",
+					"value": "prov:Activity"
+				},
+				{
+					"name": "ObjectPosition_X",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Y",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Z",
+					"value": "0.0"
+				}
+			],
+			"date": "0.299",
+			"id": "vertex_11",
+			"label": "Main_coin_collected_emitted",
+			"type": "Activity"
+		},
+		{
+			"attributes": [
+				{
+					"name": "method",
+					"value": "collect_coin"
+				},
+				{
+					"name": "prov:type",
+					"value": "prov:Activity"
+				},
+				{
+					"name": "ObjectPosition_X",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Y",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Z",
+					"value": "0.0"
+				}
+			],
+			"date": "0.304",
+			"id": "vertex_12",
+			"label": "Main_collect_coin_invoked",
+			"type": "Activity"
+		},
+		{
+			"attributes": [
+				{
+					"name": "signal",
+					"value": "coin_collected"
+				},
+				{
+					"name": "prov:type",
+					"value": "prov:Activity"
+				},
+				{
+					"name": "ObjectPosition_X",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Y",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Z",
+					"value": "0.0"
+				}
+			],
+			"date": "0.304",
+			"id": "vertex_13",
+			"label": "Main_coin_collected_emitted",
+			"type": "Activity"
+		},
+		{
+			"attributes": [
+				{
+					"name": "method",
+					"value": "collect_coin"
+				},
+				{
+					"name": "prov:type",
+					"value": "prov:Activity"
+				},
+				{
+					"name": "ObjectPosition_X",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Y",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Z",
+					"value": "0.0"
+				}
+			],
+			"date": "0.31",
+			"id": "vertex_14",
+			"label": "Main_collect_coin_invoked",
+			"type": "Activity"
+		},
+		{
+			"attributes": [
+				{
+					"name": "signal",
+					"value": "coin_collected"
+				},
+				{
+					"name": "prov:type",
+					"value": "prov:Activity"
+				},
+				{
+					"name": "ObjectPosition_X",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Y",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Z",
+					"value": "0.0"
+				}
+			],
+			"date": "0.31",
+			"id": "vertex_15",
+			"label": "Main_coin_collected_emitted",
+			"type": "Activity"
+		},
+		{
+			"attributes": [
+				{
+					"name": "method",
+					"value": "collect_coin"
+				},
+				{
+					"name": "prov:type",
+					"value": "prov:Activity"
+				},
+				{
+					"name": "ObjectPosition_X",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Y",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Z",
+					"value": "0.0"
+				}
+			],
+			"date": "0.316",
+			"id": "vertex_16",
+			"label": "Main_collect_coin_invoked",
+			"type": "Activity"
+		},
+		{
+			"attributes": [
+				{
+					"name": "signal",
+					"value": "coin_collected"
+				},
+				{
+					"name": "prov:type",
+					"value": "prov:Activity"
+				},
+				{
+					"name": "ObjectPosition_X",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Y",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Z",
+					"value": "0.0"
+				}
+			],
+			"date": "0.316",
+			"id": "vertex_17",
+			"label": "Main_coin_collected_emitted",
+			"type": "Activity"
+		},
+		{
+			"attributes": [
+				{
+					"name": "method",
+					"value": "collect_coin"
+				},
+				{
+					"name": "prov:type",
+					"value": "prov:Activity"
+				},
+				{
+					"name": "ObjectPosition_X",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Y",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Z",
+					"value": "0.0"
+				}
+			],
+			"date": "0.32",
+			"id": "vertex_18",
+			"label": "Main_collect_coin_invoked",
+			"type": "Activity"
+		},
+		{
+			"attributes": [
+				{
+					"name": "signal",
+					"value": "coin_collected"
+				},
+				{
+					"name": "prov:type",
+					"value": "prov:Activity"
+				},
+				{
+					"name": "ObjectPosition_X",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Y",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Z",
+					"value": "0.0"
+				}
+			],
+			"date": "0.32",
+			"id": "vertex_19",
+			"label": "Main_coin_collected_emitted",
+			"type": "Activity"
+		},
+		{
+			"attributes": [
+				{
+					"name": "method",
+					"value": "win_game"
+				},
+				{
+					"name": "prov:type",
+					"value": "prov:Activity"
+				},
+				{
+					"name": "ObjectPosition_X",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Y",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Z",
+					"value": "0.0"
+				}
+			],
+			"date": "0.32",
+			"id": "vertex_20",
+			"label": "Main_win_game_invoked",
+			"type": "Activity"
+		},
+		{
+			"attributes": [
+				{
+					"name": "signal",
+					"value": "game_won"
+				},
+				{
+					"name": "prov:type",
+					"value": "prov:Activity"
+				},
+				{
+					"name": "ObjectPosition_X",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Y",
+					"value": "0.0"
+				},
+				{
+					"name": "ObjectPosition_Z",
+					"value": "0.0"
+				}
+			],
+			"date": "0.32",
+			"id": "vertex_21",
+			"label": "Main_game_won_emitted",
+			"type": "Activity"
+		}
+	]
+}

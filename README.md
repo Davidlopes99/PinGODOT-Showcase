@@ -54,6 +54,12 @@ godot --headless --editor --import --quit
 godot --headless --script res://smoke_test.gd
 ```
 
+### Controlled gameplay scenario
+
+The trace explorer also includes a [second JSON export](round-trace.json) with seven coin collections, one damage event, one power-up, and the resulting win. A [capture script](capture_round.gd) drove the official sample scene by calling its gameplay handlers, then checked the exported edge endpoints. The export contains 21 vertices and 20 relationships.
+
+To reproduce it, place the capture script in the official sample project root. Import the project, then run `godot --headless --script res://capture_round.gd`. The script writes `round-trace.json` to the sample project root. The event counts describe the captured scenario.
+
 ## Related publications
 
 These publications document earlier work in the PinG research program.
