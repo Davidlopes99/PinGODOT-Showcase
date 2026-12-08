@@ -3,13 +3,21 @@
 **Gameplay provenance in Godot 4**  
 David Lopes · Undergraduate research in Computer Science · Universidade Federal Fluminense (UFF)
 
-[Play the sample and explore its traces](https://davidlopes99.github.io/PinGODOT-Showcase/) · [Official Godot implementation](https://github.com/gems-uff/ping/tree/master/Godot) · [Merged contribution](https://github.com/gems-uff/ping/pull/6) · [Institutional project](https://gems-uff.github.io/ping/)
+[Play Coin Rush with PinGODOT Manager](https://davidlopes99.github.io/PinGODOT-Showcase/coin-rush/) · [Trace explorer](https://davidlopes99.github.io/PinGODOT-Showcase/#explorer) · [Merged contribution](https://github.com/gems-uff/ping/pull/6) · [Institutional project](https://gems-uff.github.io/ping/)
 
 ## The research problem
 
 After a gameplay session, a timestamped event log can tell you that a coin was collected. Provenance connects that event to the instrumented method, the emitted signal, and the game object that took part. Researchers and developers can use the graph to investigate gameplay outcomes, debug event sequences, and inspect what their instrumentation actually captures.
 
 ## Try a real session
+
+Start a round in [Coin Rush](https://davidlopes99.github.io/PinGODOT-Showcase/coin-rush/), collect a coin and open **PinGODOT Manager**. The original Godot collector records selected gameplay signals and state changes. Use the Manager's graph to inspect vertices, group repeated activities and step through the timeline. Export the session as JSON or reset collection with the current settings.
+
+![PinGODOT Manager showing events captured during a Coin Rush session](coin-rush/grafo.png)
+
+The browser build reuses the Godot dock, collector, graph layout and exporter. Runtime bindings, touch controls and download support were added with AI assistance. The original desktop editor still provides the Inspector and source instrumentation tools. This Web build uses local session data and requires WebGL 2 and WebAssembly.
+
+## Reference sample and trace explorer
 
 1. Open the [showcase](https://davidlopes99.github.io/PinGODOT-Showcase/#play) and select **Load game**.
 2. Move with WASD or the arrow keys. On touch screens, touch and hold the playfield. Collect a coin, then select **Inspect live trace**.

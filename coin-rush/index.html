@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Play the original Coin Rush in Godot and inspect your session with PinGODOT Manager.">
+  <title>Coin Rush · PinGODOT Manager</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .game-page { width: min(100% - 2rem, 1080px); margin: 2rem auto; }
+    .game-frame { display: block; width: 100%; aspect-ratio: 3 / 2; border: 0; background: #090b18; }
+    .game-page ol { padding-inline-start: 1.5rem; }
+    .game-page li + li { margin-top: .35rem; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../">PinGODOT</a>
+    <nav aria-label="Project navigation"><a href="../#explorer">Trace explorer</a></nav>
+  </header>
+  <main class="game-page">
+    <h1>Coin Rush</h1>
+    <p>Play the original arcade game and inspect the provenance of your session in PinGODOT Manager.</p>
+    <ol>
+      <li>Start with <strong>Jogar</strong>. Move with WASD, arrow keys or the touch buttons. Use Space or Shift to dash.</li>
+      <li>Collect a coin, then open <strong>PinGODOT Manager</strong>. Choose which events and properties to record.</li>
+      <li>Select <strong>Visualizar grafo da sessão</strong> to inspect nodes and filter by time. Choose <strong>Exportar JSON PinGODOT</strong> to download the actual session.</li>
+    </ol>
+    <p><a href="game/index.html">Open the game in its own tab</a>. Use landscape on small screens. The game requires WebGL 2 and WebAssembly and loads the Godot runtime on the first visit.</p>
+    <iframe class="game-frame" src="game/index.html" title="Coin Rush and PinGODOT Manager" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    <p>The browser runs the Godot collector, graph layout and exporter. The desktop editor provides the Inspector and tools for instrumenting GDScript. Starting a new round or resetting collection starts a fresh graph.</p>
+    <p><a href="../">Research showcase</a> · <a href="https://gems-uff.github.io/ping/">Institutional project and team</a> · <a href="LICENSE-PinG.txt">PinG license</a> · <a href="LICENSE-Godot.txt">Godot license</a> · <a href="COPYRIGHT-Godot.txt">Godot third-party notices</a></p>
+  </main>
+</body>
+</html>
