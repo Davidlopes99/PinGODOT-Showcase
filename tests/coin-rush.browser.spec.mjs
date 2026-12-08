@@ -2,23 +2,25 @@ import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 
 test('Coin Rush records a real gameplay event and downloads it from the Godot Manager', async ({ page }) => {
-  await page.setViewportSize({ width: 960, height: 640 });
+  await page.setViewportSize({ width: 1440, height: 980 });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  const ready = page.waitForEvent('console', {
-    predicate: message => message.text().includes('ProvenanceController inicializado'),
-  });
-  const response = await page.goto('/coin-rush/game/index.html');
+  const response = await page.goto('coin-rush/?lang=pt');
   expect(response.status()).toBe(200);
-  await ready;
-  await page.locator('canvas').click({ position: { x: 485, y: 404 } });
+  await expect(page.locator('#loading')).toBeHidden({ timeout: 40_000 });
+  const canvas = page.frameLocator('iframe').locator('canvas');
+  await canvas.click({ position: { x: 543, y: 497 } });
   await page.keyboard.press('r');
   await page.keyboard.down('d');
   await page.waitForTimeout(570);
   await page.keyboard.up('d');
-  await page.mouse.click(845, 614);
+  await canvas.click({ position: { x: 150, y: 892 } });
+  await expect(page.locator('.runtime')).toHaveAttribute('data-view', 'graph');
+  await canvas.click({ position: { x: 217, y: 892 } });
+  await expect(page.locator('.runtime')).toHaveAttribute('data-view', 'statistics');
+  await page.keyboard.press('r');
   const downloading = page.waitForEvent('download');
-  await page.mouse.click(480, 455);
+  await canvas.click({ position: { x: 60, y: 855 } });
   const download = await downloading;
   const trace = JSON.parse(await readFile(await download.path(), 'utf8'));
   const collected = trace.vertices.find(vertex =>
@@ -29,13 +31,23 @@ test('Coin Rush records a real gameplay event and downloads it from the Godot Ma
   expect(trace.edges).toEqual(expect.arrayContaining([
     expect.objectContaining({ source: collected.id, relation: 'WasAssociatedWith' }),
   ]));
+  await canvas.click({ position: { x: 168, y: 855 } });
+  const afterReset = page.waitForEvent('download');
+  await canvas.click({ position: { x: 60, y: 855 } });
+  const resetTrace = JSON.parse(await readFile(await (await afterReset).path(), 'utf8'));
+  const resetEvents = resetTrace.vertices.filter(vertex => vertex.attributes.some(({ name }) => name === 'signal'));
+  // Hazards keep moving while the Manager has focus. New events may arrive after reset.
+  expect(resetEvents.every(vertex => Number(vertex.date) > Number(collected.date))).toBe(true);
   expect(errors).toEqual([]);
 });
 
 test('Coin Rush instructions and game fit a narrow viewport', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/coin-rush/');
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto('coin-rush/');
   await expect(page.getByRole('heading', { name: 'Coin Rush' })).toBeVisible();
   await expect(page.getByTitle('Coin Rush and PinGODOT Manager')).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.getByRole('link', { name: 'Português' }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+  await expect(page.getByTitle('Coin Rush e PinGODOT Manager')).toBeVisible();
 });

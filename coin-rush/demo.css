@@ -1,0 +1,27 @@
+.game-page,
+.top { width: min(100% - 1.25rem, 68rem); }
+.top { padding-block: .65rem; border-bottom: 1px solid var(--border); }
+.game-page { margin-block: 1rem 1.8rem; }
+.game-page h1 { font-size: clamp(1.55rem, 4vw, 2.15rem); letter-spacing: -.035em; }
+.guide { margin-block: .45rem .85rem; max-width: 72ch; color: var(--muted); }
+.runtime { --controls-height: 19rem; container-type: inline-size; border: 1px solid var(--border); border-radius: .55rem; overflow: hidden; overflow-anchor: none; background: #090b18; }
+.runtime[data-view="graph"] { --controls-height: 37rem; }
+.runtime[data-view="statistics"] { --controls-height: 24rem; }
+.runtime #loading { color: #dae3ef; background: #141a22; border-bottom: 1px solid #343e4c; padding: .55rem .75rem; font-size: .88rem; }
+.game-frame { display: block; width: 100%; height: calc(100vw * 2 / 3 + var(--controls-height)); height: calc(100cqw * 2 / 3 + var(--controls-height)); border: 0; }
+.credits { display: grid; gap: .5rem; margin-top: 1.25rem; color: var(--muted); font-size: .9rem; }
+.credits h2 { color: var(--ink); font-size: 1.05rem; letter-spacing: 0; }
+.credit-links { display: flex; gap: .4rem 1rem; flex-wrap: wrap; }
+@media (min-width: 840px) {
+  .runtime:not([data-view="graph"]):not([data-view="statistics"]) { --controls-height: 17rem; }
+}
+@media (max-width: 440px) {
+  .runtime:not([data-view="graph"]):not([data-view="statistics"]) { --controls-height: 22rem; }
+  .top { gap: .25rem .8rem; }
+  .brand { font-size: 1rem; }
+  .top nav { gap: .4rem .8rem; font-size: .84rem; }
+  .guide { font-size: .9rem; }
+}
+@media (max-width: 340px) {
+  .runtime:not([data-view="graph"]):not([data-view="statistics"]) { --controls-height: 24rem; }
+}

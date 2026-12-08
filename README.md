@@ -11,11 +11,11 @@ After a gameplay session, a timestamped event log can tell you that a coin was c
 
 ## Try a real session
 
-Start a round in [Coin Rush](https://davidlopes99.github.io/PinGODOT-Showcase/coin-rush/), collect a coin and open **PinGODOT Manager**. The original Godot collector records selected gameplay signals and state changes. Use the Manager's graph to inspect vertices, group repeated activities and step through the timeline. Export the session as JSON or reset collection with the current settings.
+Start a round in [Coin Rush](https://davidlopes99.github.io/PinGODOT-Showcase/coin-rush/), collect a coin and use **PinGODOT Manager** below the game. The original Godot collector records selected gameplay signals and state changes. The **Graph** tab shows the session, with vertex inspection, activity grouping and a timeline. The **Statistics** tab reports counts from the same session. Export it as JSON or reset capture with the current settings.
 
 ![PinGODOT Manager showing events captured during a Coin Rush session](coin-rush/grafo.png)
 
-The browser build reuses the Godot dock, collector, graph layout and exporter. Runtime bindings, touch controls and download support were added with AI assistance. The original desktop editor still provides the Inspector and source instrumentation tools. This Web build uses local session data and requires WebGL 2 and WebAssembly.
+The game runs in a SubViewport above the Manager in one Godot runtime. Manager input is isolated from gameplay controls, and capture remains active while switching tabs. Runtime bindings, the separate viewports, touch controls and download support were added with AI assistance. The desktop editor provides the Inspector and source instrumentation tools. This Web build uses local session data and requires WebGL 2 and WebAssembly.
 
 ## Reference sample and trace explorer
 
