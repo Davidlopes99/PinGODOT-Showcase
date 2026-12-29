@@ -4,58 +4,61 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Play an instrumented Godot game and inspect the provenance graph it generates with PinGODOT.">
+  <meta name="description" content="Play an instrumented Godot 4 game and inspect its PROV-DM provenance graph with PinGODOT. PIBIC/CNPq UFF research and SBGames 2026 first-author paper.">
   <title>PinGODOT · Gameplay Provenance</title>
   <link rel="icon" href="play/index.icon.png">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="explorer.mjs"></script>
 </head>
 <body>
-  <a class="skip" href="#explorer">Skip to trace explorer</a>
+  <a class="skip" href="#explorer" data-i18n="skip">Skip to trace explorer</a>
   <header class="top">
     <a class="brand" href="./">PinGODOT</a>
-    <nav aria-label="Project navigation">
-      <a href="#explorer">Trace explorer</a>
-      <a href="coin-rush/">Coin Rush</a>
-      <a href="https://github.com/Davidlopes99/PinGODOT-Showcase#readme">Case study</a>
+    <nav aria-label="Project navigation" data-i18n-aria="navLabel">
+      <a href="#explorer" data-i18n="navExplorer">Trace explorer</a>
+      <a href="#research" data-i18n="navResearch">Research &amp; architecture</a>
+      <a href="coin-rush/" data-coin-rush-link data-i18n="navCoinRush">Coin Rush</a>
+      <a href="https://github.com/Davidlopes99/PinGODOT-Showcase#readme" data-i18n="navCaseStudy">Case study</a>
+      <button id="lang-toggle" class="lang-btn" type="button" lang="pt-BR">Português</button>
     </nav>
   </header>
   <main>
     <section class="intro" aria-labelledby="intro-title">
       <div>
-        <p class="context">Provenance in Games · UFF</p>
-        <h1 id="intro-title">Gameplay provenance<br>in Godot</h1>
-        <p>Play Coin Rush and inspect your session in the PinGODOT Manager beneath the game. Gameplay actions and state changes appear in the provenance graph as you play.</p>
+        <p class="context" data-i18n="heroContext">Provenance in Games · PIBIC/CNPq · UFF · SBGames 2026</p>
+        <h1 id="intro-title"><span data-i18n="heroTitleLine1">Gameplay provenance</span><br><span data-i18n="heroTitleLine2">in Godot</span></h1>
+        <p data-i18n="heroLead">Play Coin Rush and inspect your session in the PinGODOT Manager beneath the game, or explore real exported provenance graphs directly in the browser without WebGL.</p>
         <div class="hero-actions">
-          <a class="primary" href="coin-rush/">Play Coin Rush <span aria-hidden="true">→</span></a>
-          <a href="#explorer">Explore a recorded trace</a>
+          <a class="primary" href="coin-rush/" data-coin-rush-link><span data-i18n="heroPlayCta">Play Coin Rush</span> <span aria-hidden="true">→</span></a>
+          <a href="#explorer" data-i18n="heroExploreCta">Explore a recorded trace</a>
+          <a href="https://doi.org/10.5753/sbgames.2026.25552" data-i18n="heroPaperCta">SBGames 2026 paper</a>
         </div>
       </div>
       <figure>
-        <img src="coin-rush/grafo.png" alt="PinGODOT Manager in Godot showing the coin collection, dash and score linked to Coin Rush" width="1086" height="545">
-        <figcaption>PinGODOT Manager inspecting a real Coin Rush session.</figcaption>
+        <img src="coin-rush/grafo.png" alt="PinGODOT Manager in Godot showing the coin collection, dash and score linked to Coin Rush" data-i18n-alt="heroImgAlt" width="1086" height="545" fetchpriority="high">
+        <figcaption data-i18n="heroFigcaption">PinGODOT Manager inspecting a real Coin Rush session.</figcaption>
       </figure>
     </section>
 
     <section id="explorer" class="stack" aria-labelledby="explorer-title">
       <div class="section-head">
-        <div><h2 id="explorer-title">Trace explorer</h2>
-        <p>Follow relationships in either direction and step through the timestamps recorded by Godot.</p></div>
+        <div><h2 id="explorer-title" data-i18n="explorerTitle">Trace explorer</h2>
+        <p data-i18n="explorerLead">Follow relationships in either direction and step through the timestamps recorded by Godot. Works in every browser without WebGL.</p></div>
         <div class="files">
-          <label class="upload" for="import-file">Import JSON</label>
+          <label class="upload" for="import-file" data-i18n="importJson">Import JSON</label>
           <input type="file" id="import-file" accept=".json,application/json">
-          <a id="download" href="coin-collection.json" download>Download JSON</a>
+          <a id="download" href="coin-collection.json" download data-i18n="downloadJson">Download JSON</a>
         </div>
       </div>
 
       <div class="surface">
         <div class="source-row">
-          <div><label for="trace">Trace source</label>
+          <div><label for="trace" data-i18n="traceSource">Trace source</label>
           <select id="trace">
-            <option value="coin-collection.json">Single coin</option>
-            <option value="round-trace.json">Seven coins, damage, power-up and win</option>
+            <option value="coin-collection.json" data-i18n="optSingleCoin">Single coin</option>
+            <option value="round-trace.json" data-i18n="optSevenCoins">Seven coins, damage, power-up and win</option>
           </select></div>
-          <p id="status" role="status">Loading exported trace…</p>
+          <p id="status" role="status" data-i18n="loadingTrace">Loading exported trace…</p>
         </div>
         <p class="scenario" id="scenario"></p>
         <p id="notice" role="alert" hidden></p>
@@ -65,77 +68,163 @@
         <div class="workspace">
           <section class="surface graph-panel" aria-labelledby="graph-title">
             <div class="bar">
-              <h3 id="graph-title">Provenance graph</h3>
-              <div class="tools" aria-label="Graph view controls">
-                <button id="minus" type="button" aria-label="Zoom out">−</button>
-                <output id="zoom-level" aria-label="Zoom level">100%</output>
-                <button id="plus" type="button" aria-label="Zoom in">+</button>
-                <button id="fit" type="button">Fit</button>
+              <h3 id="graph-title" data-i18n="graphTitle">Provenance graph</h3>
+              <div class="tools" aria-label="Graph view controls" data-i18n-aria="graphControlsLabel">
+                <button id="minus" type="button" aria-label="Zoom out" data-i18n-aria="zoomOut">−</button>
+                <output id="zoom-level" aria-label="Zoom level" data-i18n-aria="zoomLevelLabel">100%</output>
+                <button id="plus" type="button" aria-label="Zoom in" data-i18n-aria="zoomIn">+</button>
+                <button id="fit" type="button" data-i18n="fit">Fit</button>
               </div>
             </div>
-            <canvas id="graph" tabindex="0" role="img" aria-label="Provenance graph. Use the vertex and relationship lists to select items." aria-describedby="graph-help"></canvas>
+            <canvas id="graph" tabindex="0" role="img" aria-label="Provenance graph. Use the vertex and relationship lists to select items." data-i18n-aria="graphAria" aria-describedby="graph-help"></canvas>
             <div class="graph-footer">
-              <ul class="legend" aria-label="Vertex types">
-                <li><span class="agent" aria-hidden="true"></span>Agent</li>
-                <li><span class="activity" aria-hidden="true"></span>Activity</li>
-                <li><span class="entity" aria-hidden="true"></span>Entity</li>
+              <ul class="legend" aria-label="Vertex types" data-i18n-aria="legendLabel">
+                <li><span class="agent" aria-hidden="true"></span><span class="legend-text" data-i18n="legendAgent">Agent</span></li>
+                <li><span class="activity" aria-hidden="true"></span><span class="legend-text" data-i18n="legendActivity">Activity</span></li>
+                <li><span class="entity" aria-hidden="true"></span><span class="legend-text" data-i18n="legendEntity">Entity</span></li>
               </ul>
-              <p id="graph-help">Drag to pan. Pinch or use +/− to zoom. Arrow keys pan when focused.</p>
+              <p id="graph-help" data-i18n="graphHelp">Drag to pan. Pinch or Ctrl+wheel or +/− to zoom. Arrow keys pan, 0 or Home fits. Your zoom and pan stay preserved on window resize.</p>
             </div>
           </section>
           <section class="surface timeline-panel" aria-labelledby="timeline-title">
             <div class="bar">
-              <h3 id="timeline-title">Event timeline</h3>
+              <h3 id="timeline-title" data-i18n="timelineTitle">Event timeline</h3>
               <div class="tools">
-                <button id="previous" type="button" aria-label="Previous event">←</button>
-                <button id="next" type="button" aria-label="Next event">→</button>
+                <button id="previous" type="button" aria-label="Previous event" data-i18n-aria="prevEvent">←</button>
+                <button id="next" type="button" aria-label="Next event" data-i18n-aria="nextEvent">→</button>
               </div>
             </div>
             <p id="time-summary" aria-live="polite"></p>
-            <input id="time-slider" type="range" min="0" max="0" value="0" aria-label="Visible events">
-            <p class="muted" id="time-caption">Times are elapsed seconds recorded by the engine.</p>
+            <input id="time-slider" type="range" min="0" max="0" value="0" aria-label="Visible events" data-i18n-aria="visibleEventsLabel">
+            <p class="muted" id="time-caption" data-i18n="timeCaption">Elapsed seconds from the engine. Vertices without valid timestamps stay visible.</p>
           </section>
         </div>
 
         <div class="inspection">
           <section class="surface list-panel" aria-labelledby="vertex-title">
-            <h3 id="vertex-title">Vertices</h3>
-            <label for="vertex-search">Filter by label, type, or ID</label>
-            <input id="vertex-search" type="search" placeholder="e.g. coin collected" autocomplete="off">
+            <h3 id="vertex-title" data-i18n="verticesTitle">Vertices</h3>
+            <label for="vertex-search" data-i18n="vertexSearchLabel">Filter by label, type, or ID</label>
+            <input id="vertex-search" type="search" placeholder="e.g. coin collected" data-i18n-placeholder="vertexSearchPlaceholder" autocomplete="off">
             <p id="matches" class="muted"></p>
             <ul id="vertices" class="vertex-list"></ul>
-            <button id="more" type="button" hidden>Show more</button>
+            <button id="more" type="button" hidden data-i18n="showMore">Show more</button>
           </section>
           <section class="surface details-panel" aria-labelledby="detail-heading">
-            <h3 id="detail-heading">Selection</h3>
+            <h3 id="detail-heading" data-i18n="selectionTitle">Selection</h3>
             <div id="details"></div>
           </section>
         </div>
       </div>
     </section>
 
+    <section id="research" class="research-section stack" aria-labelledby="research-title">
+      <div class="section-head">
+        <div>
+          <p class="context" data-i18n="researchContext">Scientific research &amp; software engineering</p>
+          <h2 id="research-title" data-i18n="researchTitle">Research, provenance architecture &amp; authorship</h2>
+          <p data-i18n="researchLead">PinGODOT captures causal relationships during gameplay in Godot 4, linking emitted signals, methods, and state changes into directed PROV-DM graphs for debugging and analysis.</p>
+        </div>
+      </div>
+
+      <div class="highlight-grid">
+        <article class="surface highlight-card">
+          <p class="card-kicker" data-i18n="cardPibicLabel">Undergraduate research</p>
+          <h3 data-i18n="cardPibicTitle">PIBIC/CNPq Scholarship · UFF</h3>
+          <p class="muted" data-i18n="cardPibicText">Sep 2024 – Oct 2025 at Universidade Federal Fluminense (UFF), advised by Prof. Troy Costa Kohwalter (GEMS/UFF), focused on provenance instrumentation in Godot 4.</p>
+        </article>
+        <article class="surface highlight-card">
+          <p class="card-kicker" data-i18n="cardPaperLabel">First-author publication</p>
+          <h3 data-i18n="cardPaperTitle">SBGames 2026 (SBC)</h3>
+          <p class="muted" data-i18n="cardPaperText">PinGA: Semi-Automated Provenance Instrumentation for Digital Games (pp. 789–799). DOI 10.5753/sbgames.2026.25552.</p>
+          <p class="card-links">
+            <a href="https://doi.org/10.5753/sbgames.2026.25552" data-i18n="cardPaperDoi">DOI 10.5753/sbgames.2026.25552</a>
+            <a href="https://sol.sbc.org.br/index.php/sbgames/article/view/45409" data-i18n="cardPaperSbc">SBC OpenLib</a>
+          </p>
+        </article>
+        <article class="surface highlight-card">
+          <p class="card-kicker" data-i18n="cardPrLabel">Institutional codebase</p>
+          <h3 data-i18n="cardPrTitle">Merged PR · gems-uff/ping#6</h3>
+          <p class="muted" data-i18n="cardPrText">Integration commit 4c6d6fc accepted after review: GDScript provenance core (PinGODOT), PinGODOT_manager editor addon, and official Godot 4 sample scene.</p>
+          <p class="card-links">
+            <a href="https://github.com/gems-uff/ping/pull/6" data-i18n="cardPrLink">Inspect pull request #6</a>
+          </p>
+        </article>
+      </div>
+
+      <section class="surface arch-panel" aria-labelledby="arch-title">
+        <h3 id="arch-title" data-i18n="archTitle">Capture pipeline &amp; PROV-DM graph model</h3>
+        <ol class="pipeline">
+          <li class="pipe-step">
+            <strong data-i18n="archStep1Title">1. Godot Scene</strong>
+            <span data-i18n="archStep1Text">Signals, methods &amp; node properties emitted during gameplay.</span>
+          </li>
+          <li class="pipe-step">
+            <strong data-i18n="archStep2Title">2. AutoCollector</strong>
+            <span data-i18n="archStep2Text">Configured instrumentation hooks observing selected scene events.</span>
+          </li>
+          <li class="pipe-step">
+            <strong data-i18n="archStep3Title">3. ProvenanceController</strong>
+            <span data-i18n="archStep3Text">Builds directed PROV-DM graph: Agents, Activities, Entities &amp; causal edges.</span>
+          </li>
+          <li class="pipe-step">
+            <strong data-i18n="archStep4Title">4. ProvenanceExporter</strong>
+            <span data-i18n="archStep4Text">Serializes validated vertices, edges, timestamps &amp; attributes to PinGODOT JSON.</span>
+          </li>
+          <li class="pipe-step">
+            <strong data-i18n="archStep5Title">5. Manager &amp; Web Explorer</strong>
+            <span data-i18n="archStep5Text">Native Godot Manager graph inspection or browser explorer with timeline &amp; filters.</span>
+          </li>
+        </ol>
+        <p class="muted prov-note" data-i18n="provModelNote">Model mapping: Agents represent game objects/actors (e.g. player, scene); Activities capture executed handlers or signals (e.g. coin_collected); Entities record produced states; directed edges (WasAssociatedWith, WasGeneratedBy, Used, WasInformedBy) preserve causality.</p>
+      </section>
+
+      <section class="surface authorship-panel" aria-labelledby="auth-title">
+        <h3 id="auth-title" data-i18n="authTitle">Contributions &amp; development transparency</h3>
+        <div class="auth-grid">
+          <div>
+            <h4 data-i18n="authIndividualTitle">Individual research contribution (David Lopes)</h4>
+            <p class="muted" data-i18n="authIndividualText">Co-initiated the Godot 4 implementation at UFF, developed the GDScript provenance core, PinGODOT_manager editor addon, and sample project integrated in PR gems-uff/ping#6, and served as first author of the SBGames 2026 paper.</p>
+          </div>
+          <div>
+            <h4 data-i18n="authTeamTitle">Advising &amp; institutional team (UFF / PinG)</h4>
+            <p class="muted" data-i18n="authTeamText">Advised by Prof. Troy Costa Kohwalter. The PinG framework was initiated by Troy Costa Kohwalter, Leonardo Gresta Paulino Murta, and Esteban Walter Gonzalez Clua, with prior Unity and replay work credited on the institutional site.</p>
+          </div>
+          <div>
+            <h4 data-i18n="authAiTitle">Later AI assistance (this Web Showcase)</h4>
+            <p class="muted" data-i18n="authAiText">The Web packaging in PinGODOT-Showcase—SubViewport layout separating Coin Rush and Manager, touch adapter, browser trace explorer, on-demand launcher, WebGL 2 fallback, and Playwright suite—received AI assistance while preserving the original game, core, JSON format, and licenses.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
     <section id="play" class="surface play-panel" aria-labelledby="play-title">
       <div class="section-head">
         <div>
-          <p class="context">Godot 4.6 Web export</p>
-          <h2 id="play-title">Play the instrumented sample</h2>
-          <p>Collect coins, then open the trace exported by the running game. Use WASD or the arrow keys, or touch and hold on the playfield to move. Press R to restart, or tap after the round ends.</p>
+          <p class="context" data-i18n="playContext">Godot 4.6 Web export</p>
+          <h2 id="play-title" data-i18n="playTitle">Play the instrumented sample</h2>
+          <p data-i18n="playLead">Collect coins, then open the trace exported by the running game. Use WASD or the arrow keys, or touch and hold on the playfield to move. Press R to restart, or tap after the round ends.</p>
         </div>
         <div class="hero-actions">
-          <button id="start-game" class="primary" type="button">Load game</button>
-          <button id="inspect-live" type="button" disabled>Inspect live trace</button>
+          <button id="start-game" class="primary" type="button" data-i18n="loadGame">Load game</button>
+          <button id="inspect-live" type="button" disabled data-i18n="inspectLive">Inspect live trace</button>
         </div>
       </div>
-      <p id="game-status" role="status">The game loads on request (about 36 MiB of engine files before compression). It requires WebGL 2 and WebAssembly.</p>
+      <p id="game-status" role="status" data-i18n="gameStatusInitial">The game loads on request (about 36 MiB of engine files before compression). It requires WebGL 2 and WebAssembly.</p>
       <div id="game-frame"></div>
-      <p class="muted">The sample runs locally in your browser. PinGODOT exports the session and the page receives the JSON from the game. The trace is kept in memory until you close or reload the page.</p>
-      <p class="credits"><a href="https://github.com/gems-uff/ping/tree/4c6d6fc9447a1f6ce6e521c7dbc4da237a17fc2f/Godot/example/teste-pingodot">Upstream Godot sample</a> · <a href="play/LICENSE-PinG.txt">PinG license</a> · <a href="play/LICENSE-Godot.txt">Godot license</a> · <a href="play/COPYRIGHT-Godot.txt">Godot third-party notices</a></p>
+      <p class="muted" data-i18n="playNote">The sample runs locally in your browser. PinGODOT exports the session and the page receives the JSON from the game. The trace is kept in memory until you close or reload the page.</p>
+      <p class="credits">
+        <a href="https://github.com/gems-uff/ping/tree/4c6d6fc9447a1f6ce6e521c7dbc4da237a17fc2f/Godot/example/teste-pingodot" data-i18n="upstreamSample">Upstream Godot sample</a> ·
+        <a href="play/LICENSE-PinG.txt" data-i18n="pinGLicense">PinG license</a> ·
+        <a href="play/LICENSE-Godot.txt" data-i18n="godotLicense">Godot license</a> ·
+        <a href="play/COPYRIGHT-Godot.txt" data-i18n="godotNotices">Godot third-party notices</a>
+      </p>
     </section>
   </main>
   <footer class="site-footer">
-    <span>David Lopes · Undergraduate research at Universidade Federal Fluminense</span>
-    <a href="https://github.com/gems-uff/ping/pull/6">Merged contribution</a>
-    <a href="https://gems-uff.github.io/ping/">Institutional project</a>
+    <span data-i18n="footerCredit">David Lopes · PIBIC/CNPq undergraduate research at Universidade Federal Fluminense (UFF)</span>
+    <a href="https://doi.org/10.5753/sbgames.2026.25552" data-i18n="footerPaper">SBGames 2026 (DOI)</a>
+    <a href="https://github.com/gems-uff/ping/pull/6" data-i18n="footerPr">Merged contribution</a>
+    <a href="https://gems-uff.github.io/ping/" data-i18n="footerInstitutional">Institutional project</a>
   </footer>
 </body>
 </html>
