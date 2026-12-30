@@ -66,10 +66,13 @@ flowchart LR
 
 ## Verification and limits
 
-- The parser and layout tests exercise the real exports, invalid input, timestamp ties, and a synthetic graph with **5,000 vertices and 20,000 relationships**. The browser tests also import and inspect a **1,000-vertex, 4,000-relationship** synthetic graph. These tests check behavior and do not benchmark Godot capture performance.
+- **Automated CI (`main` run [`#52650633958`](https://github.com/Davidlopes99/PinGODOT-Showcase/actions/runs/52650633958)):** `4` parser/layout unit tests (covering real exports, invalid input, timestamp ties, and a **5,000-vertex / 20,000-relationship** synthetic graph) + `19` Playwright browser tests (covering real Coin Rush gameplay, JSON export, reset, on-demand launcher with zero `.wasm` before click, WebGL 2 fallback, load failure/retry recovery, PT/EN bilingual toggle, pan/zoom preservation across window resizes, and zero horizontal overflow across `320`–`1920 px`). Cross-browser validation additionally passed across **Chromium, Firefox, and WebKit**, with `0` `axe-core` violations.
+- **Live GitHub Pages measurements (Dec 30, 2026):**
+  - Root (`/`): `71.2 KB` initial (`0 B` cached), Lighthouse **`100 / 100 / 100 / 100`** (mobile & desktop), `CLS 0` mobile, `TBT 0 ms`.
+  - Coin Rush (`/coin-rush/`): initial on-demand landing reduced from **`9.83 MB → 140.7 KB` (-98.6%, `0 B` WASM)**; Lighthouse Mobile **`64 → 97`** (`CLS 0`, `TBT 8,630 ms → 200 ms`), Desktop **`66 → 99`** (`CLS 0`, `TBT 2,070 ms → 100 ms`). Clicking **Launch Coin Rush** downloads the real Godot runtime (`9.82 MB` compressed) in `3.28 s` cold / `2.38 s` warm with live byte-level progress.
 - The viewer handles JSON locally, with an **8 MiB** file limit and up to **5,000 vertices and 20,000 relationships**. If a vertex has no valid elapsed timestamp, it remains visible as the timeline moves. The graph can be explored through its text lists as well as the canvas.
-- The Web build needs WebAssembly and WebGL 2. The engine downloads when the visitor starts the game. The browser retains the live trace in memory during the page session. Download the JSON to keep it.
-- The [PinG MIT license](play/LICENSE-PinG.txt), [Godot license](play/LICENSE-Godot.txt), and [Godot third-party notices](play/COPYRIGHT-Godot.txt) accompany the generated Web files.
+- The Web build needs WebAssembly and WebGL 2. The engine downloads only when the visitor launches the game, and a bilingual fallback directs browsers without WebGL 2 to the zero-WebGL Trace Explorer. The browser retains the live trace in memory during the page session; download the JSON to keep it.
+- The [PinG MIT license](play/LICENSE-PinG.txt), [Godot license](play/LICENSE-Godot.txt), and [Godot third-party notices](play/COPYRIGHT-Godot.txt) accompany the generated Web files, and original Godot `.pck`/`.wasm` binaries are verified unchanged by SHA-256.
 
 ## Reproduce locally
 
