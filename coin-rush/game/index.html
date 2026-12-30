@@ -149,17 +149,26 @@ const engine = new Engine(GODOT_CONFIG);
 		});
 	}
 
+	function postHost(payload) {
+		try {
+			if (window.parent && window.parent !== window) {
+				window.parent.postMessage(payload, window.location.origin);
+			}
+		} catch (ignored) {}
+	}
+
 	function displayFailureNotice(err) {
 		console.error(err);
+		let message = 'An unknown error occurred.';
 		if (err instanceof Error) {
-			setStatusNotice(err.message);
+			message = err.message;
 		} else if (typeof err === 'string') {
-			setStatusNotice(err);
-		} else {
-			setStatusNotice('An unknown error occurred.');
+			message = err;
 		}
+		setStatusNotice(message);
 		setStatusMode('notice');
 		initializing = false;
+		postHost({ coinRushError: message });
 	}
 
 	const missing = Engine.getMissingFeatures({
@@ -208,6 +217,7 @@ const engine = new Engine(GODOT_CONFIG);
 					statusProgress.removeAttribute('value');
 					statusProgress.removeAttribute('max');
 				}
+				postHost({ coinRushProgress: { current: current || 0, total: total || 0 } });
 			},
 		}).then(() => {
 			setStatusMode('hidden');

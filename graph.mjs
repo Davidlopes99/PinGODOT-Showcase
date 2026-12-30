@@ -10,7 +10,7 @@ export function mountGraph(canvas, zoomOutput, select, selectEdge) {
   const pointers = new Map();
   let colors, graph, layout, state;
   let width = 1, height = 1, dpr = 1, scale = 1, left = 0, top = 0;
-  let pending = false, dragging = false;
+  let pending = false, dragging = false, userTransformed = false;
 
   function palette() {
     const source = getComputedStyle(canvas);
@@ -20,14 +20,28 @@ export function mountGraph(canvas, zoomOutput, select, selectEdge) {
   }
   function resize() {
     const box = canvas.getBoundingClientRect();
-    const changed = width !== Math.round(box.width) || height !== Math.round(box.height);
-    width = Math.max(1, Math.round(box.width));
-    height = Math.max(1, Math.round(box.height));
+    const nextWidth = Math.max(1, Math.round(box.width));
+    const nextHeight = Math.max(1, Math.round(box.height));
+    const changed = width !== nextWidth || height !== nextHeight;
+    const prevWidth = width;
+    const prevHeight = height;
+    width = nextWidth;
+    height = nextHeight;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = width * dpr;
     canvas.height = height * dpr;
-    if (changed && layout) fit();
-    else refresh();
+    if (changed && layout) {
+      if (userTransformed) {
+        // Preserve the user's chosen zoom level and world-space center across viewport/orientation resizes.
+        left += (width - prevWidth) / 2;
+        top += (height - prevHeight) / 2;
+        refresh();
+      } else {
+        fit();
+      }
+    } else {
+      refresh();
+    }
   }
   function refresh() {
     if (pending) return;
@@ -46,6 +60,7 @@ export function mountGraph(canvas, zoomOutput, select, selectEdge) {
         (height - 90) / Math.max(1, layout.height)), .018, 1.65);
       left = (width - layout.width * scale) / 2;
       top = (height - layout.height * scale) / 2;
+      userTransformed = false;
       zoomOutput.textContent = Math.round(scale * 100) + '%';
       refresh();
     }
@@ -56,6 +71,7 @@ export function mountGraph(canvas, zoomOutput, select, selectEdge) {
     left = local.x - (local.x - left) * ratio;
     top = local.y - (local.y - top) * ratio;
     scale = next;
+    userTransformed = true;
     zoomOutput.textContent = Math.round(scale * 100) + '%';
     refresh();
   }
@@ -65,6 +81,7 @@ export function mountGraph(canvas, zoomOutput, select, selectEdge) {
     scale = Math.max(.8, scale);
     top = height / 2 - point.y * scale;
     left = width / 2 - point.x * scale;
+    userTransformed = true;
     zoomOutput.textContent = Math.round(scale * 100) + '%';
     refresh();
   }
@@ -202,11 +219,13 @@ export function mountGraph(canvas, zoomOutput, select, selectEdge) {
       left += to.x - from.x;
       top += to.y - from.y;
       dragging = true;
+      userTransformed = true;
     } else {
       if (length(current.start, point) > 5) dragging = true;
       if (dragging) {
         left += point.x-current.x;
         top += point.y-current.y;
+        userTransformed = true;
       }
     }
     pointers.set(event.pointerId, { ...point, start:current.start });
@@ -230,11 +249,11 @@ export function mountGraph(canvas, zoomOutput, select, selectEdge) {
     switch (event.key) {
       case '+': case '=': zoom(1.25); break;
       case '-': zoom(.8); break;
-      case '0': fit(); break;
-      case 'ArrowLeft': left += step; break;
-      case 'ArrowRight': left -= step; break;
-      case 'ArrowUp': top += step; break;
-      case 'ArrowDown': top -= step; break;
+      case '0': case 'Home': fit(); break;
+      case 'ArrowLeft': left += step; userTransformed = true; break;
+      case 'ArrowRight': left -= step; userTransformed = true; break;
+      case 'ArrowUp': top += step; userTransformed = true; break;
+      case 'ArrowDown': top -= step; userTransformed = true; break;
       default: return;
     }
     event.preventDefault();
@@ -262,11 +281,13 @@ export function mountGraph(canvas, zoomOutput, select, selectEdge) {
     }
     if (edgeHit) selectEdge(edgeHit);
   }
+  const getView = () => ({ scale, left, top, width, height, userTransformed });
+  canvas.__pingodotView = getView;
   new ResizeObserver(resize).observe(canvas);
   theme.addEventListener('change', palette);
   palette();
   return {
-    fit, focus, zoom,
+    fit, focus, zoom, getView,
     load(next, positions) { graph = next; layout = positions; fit(); },
     update(next) { state = next; refresh(); }
   };

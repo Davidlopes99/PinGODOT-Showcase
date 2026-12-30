@@ -1,21 +1,26 @@
 # PinGODOT Showcase
 
 **Gameplay provenance in Godot 4**  
-David Lopes · Undergraduate research in Computer Science · Universidade Federal Fluminense (UFF)
+David Lopes · PIBIC/CNPq undergraduate research in Computer Science · Universidade Federal Fluminense (UFF, Sep 2024 – Oct 2025) · First author at **SBGames 2026**
 
-[Play Coin Rush with PinGODOT Manager](https://davidlopes99.github.io/PinGODOT-Showcase/coin-rush/) · [Trace explorer](https://davidlopes99.github.io/PinGODOT-Showcase/#explorer) · [Merged contribution](https://github.com/gems-uff/ping/pull/6) · [Institutional project](https://gems-uff.github.io/ping/)
+[Play Coin Rush with PinGODOT Manager](https://davidlopes99.github.io/PinGODOT-Showcase/coin-rush/) · [Trace explorer](https://davidlopes99.github.io/PinGODOT-Showcase/#explorer) · [SBGames 2026 paper (DOI)](https://doi.org/10.5753/sbgames.2026.25552) · [SBC OpenLib](https://sol.sbc.org.br/index.php/sbgames/article/view/45409) · [Merged contribution (`gems-uff/ping#6`)](https://github.com/gems-uff/ping/pull/6) · [Institutional project](https://gems-uff.github.io/ping/)
 
-## The research problem
+## Scientific publication & research problem
 
-After a gameplay session, a timestamped event log can tell you that a coin was collected. Provenance connects that event to the instrumented method, the emitted signal, and the game object that took part. Researchers and developers can use the graph to investigate gameplay outcomes, debug event sequences, and inspect what their instrumentation actually captures.
+- **First-author paper (SBGames 2026, SBC, pp. 789–799):** *PinGA: Semi-Automated Provenance Instrumentation for Digital Games* — [DOI `10.5753/sbgames.2026.25552`](https://doi.org/10.5753/sbgames.2026.25552) · [SBC OpenLib](https://sol.sbc.org.br/index.php/sbgames/article/view/45409).
+- **Scholarship:** PIBIC/CNPq at Universidade Federal Fluminense (UFF), September 2024 to October 2025, advised by Prof. Troy Costa Kohwalter (GEMS/UFF).
+
+After a gameplay session, a timestamped event log can tell you that a coin was collected. Provenance connects that event to the instrumented method, the emitted signal, and the game object that took part using a directed PROV-DM graph (`Agent`, `Activity`, `Entity` and causal edges such as `WasAssociatedWith`, `WasGeneratedBy`, `Used`, and `WasInformedBy`). Researchers and developers can use the graph to investigate gameplay outcomes, debug event sequences, and inspect what their instrumentation actually captures.
 
 ## Try a real session
 
-Start a round in [Coin Rush](https://davidlopes99.github.io/PinGODOT-Showcase/coin-rush/), collect a coin and use **PinGODOT Manager** below the game. The original Godot collector records selected gameplay signals and state changes. The **Graph** tab shows the session, with vertex inspection, activity grouping and a timeline. The **Statistics** tab reports counts from the same session. Export it as JSON or reset capture with the current settings.
+Open [Coin Rush](https://davidlopes99.github.io/PinGODOT-Showcase/coin-rush/) (available in Portuguese and English) and click **Launch Coin Rush** to load the real Godot 4.6 WebAssembly runtime on demand (`~9.8 MB` compressed / `~36 MiB` uncompressed, with byte-level progress bar, timeout/error retry, and automatic browser caching after the first load). Collect coins and use **PinGODOT Manager** below the game. The original Godot collector records selected gameplay signals and state changes. The **Graph** tab shows the session, with vertex inspection, activity grouping and a timeline. The **Statistics** tab reports counts from the same session. Export it as JSON or reset capture with the current settings.
+
+If the browser does not support WebGL 2 or WebAssembly, the page automatically presents a bilingual fallback with real screenshots and a direct link to the zero-WebGL [Trace explorer](https://davidlopes99.github.io/PinGODOT-Showcase/#explorer).
 
 ![PinGODOT Manager showing events captured during a Coin Rush session](coin-rush/grafo.png)
 
-The game runs in a SubViewport above the Manager in one Godot runtime. Manager input is isolated from gameplay controls, and capture remains active while switching tabs. Runtime bindings, the separate viewports, touch controls and download support were added with AI assistance. The desktop editor provides the Inspector and source instrumentation tools. This Web build uses local session data and requires WebGL 2 and WebAssembly.
+The game runs in a SubViewport above the Manager in one Godot runtime. Manager input is isolated from gameplay controls, and capture remains active while switching tabs. Runtime bindings, the separate viewports, touch controls, on-demand launcher, WebGL 2 fallback and download support were added with AI assistance while preserving the original game, provenance core, JSON format and licenses. The desktop editor provides the Inspector and source instrumentation tools. This Web build uses local session data and requires WebGL 2 and WebAssembly.
 
 ## Reference sample and trace explorer
 

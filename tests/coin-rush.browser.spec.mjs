@@ -1,13 +1,24 @@
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 
-test('Coin Rush records a real gameplay event and downloads it from the Godot Manager', async ({ page }) => {
+test('Coin Rush loads on demand, records a real gameplay event and downloads it from the Godot Manager', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 980 });
   const errors = [];
+  const wasmRequests = [];
   page.on('pageerror', error => errors.push(error.message));
+  page.on('request', req => { if (req.url().includes('.wasm')) wasmRequests.push(req.url()); });
+
   const response = await page.goto('coin-rush/?lang=pt');
   expect(response.status()).toBe(200);
-  await expect(page.locator('#loading')).toBeHidden({ timeout: 40_000 });
+  await expect(page.locator('#launch-panel')).toBeVisible();
+  expect(wasmRequests).toHaveLength(0);
+
+  await page.getByRole('button', { name: 'Iniciar Coin Rush' }).click();
+  await expect(page.locator('#runtime')).toHaveAttribute('data-state', 'ready', { timeout: 50_000 });
+  await expect(page.locator('#loading')).toBeHidden();
+  await expect(page.locator('#runtime-toolbar')).toBeVisible();
+  expect(wasmRequests.length).toBeGreaterThan(0);
+
   const canvas = page.frameLocator('iframe').locator('canvas');
   await canvas.click({ position: { x: 543, y: 497 } });
   await page.keyboard.press('r');
@@ -41,13 +52,17 @@ test('Coin Rush records a real gameplay event and downloads it from the Godot Ma
   expect(errors).toEqual([]);
 });
 
-test('Coin Rush instructions and game fit a narrow viewport', async ({ page }) => {
+test('Coin Rush launcher and instructions fit a narrow viewport without auto-loading WASM', async ({ page }) => {
+  const wasmRequests = [];
+  page.on('request', req => { if (req.url().includes('.wasm')) wasmRequests.push(req.url()); });
   await page.setViewportSize({ width: 320, height: 844 });
   await page.goto('coin-rush/');
   await expect(page.getByRole('heading', { name: 'Coin Rush' })).toBeVisible();
-  await expect(page.getByTitle('Coin Rush and PinGODOT Manager')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Launch Coin Rush' })).toBeVisible();
+  expect(wasmRequests).toHaveLength(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await page.getByRole('link', { name: 'Português' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
-  await expect(page.getByTitle('Coin Rush e PinGODOT Manager')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Iniciar Coin Rush' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });

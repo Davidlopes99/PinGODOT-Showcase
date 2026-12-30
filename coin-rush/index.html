@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Play the original Coin Rush in Godot and inspect your session with PinGODOT Manager.">
+  <meta name="description" content="Play the original Coin Rush in Godot 4 with the live PinGODOT Manager provenance panel, on-demand WebAssembly loading, and WebGL 2 fallback.">
   <title>Coin Rush · PinGODOT Manager</title>
   <link rel="icon" href="game/index.icon.png">
   <link rel="stylesheet" href="../style.css">
@@ -12,22 +12,109 @@
   <script type="module" src="demo.mjs"></script>
 </head>
 <body>
+  <a class="skip" href="#main-content" data-copy="skip">Skip to main content</a>
   <header class="top">
-    <a class="brand" href="../">PinGODOT Showcase</a>
-    <nav aria-label="Project navigation"><a data-copy="explorer" href="../#explorer">Trace explorer</a><a id="language" href="?lang=pt" hreflang="pt-BR" lang="pt-BR">Português</a></nav>
+    <a class="brand" id="home-link" href="../">PinGODOT Showcase</a>
+    <nav aria-label="Project navigation">
+      <a id="explorer-nav" data-copy="explorer" href="../#explorer">Trace explorer</a>
+      <a id="research-nav" data-copy="research" href="../#research">Research &amp; architecture</a>
+      <a id="language" href="?lang=pt" hreflang="pt-BR" lang="pt-BR">Português</a>
+    </nav>
   </header>
-  <main class="game-page">
-    <h1>Coin Rush</h1>
-    <p class="guide" data-copy="guide">Move with WASD, the arrow keys or the touch controls. Dash with Space or Shift. Collect a coin and inspect the session in the Manager below.</p>
-    <div class="runtime">
-      <p id="loading" role="status" data-copy="loading">Loading Godot. The first visit needs to download the game engine.</p>
-      <iframe class="game-frame" title="Coin Rush and PinGODOT Manager" allow="autoplay; fullscreen" allowfullscreen></iframe>
+  <main id="main-content" class="game-page">
+    <div class="page-head">
+      <div>
+        <p class="context" data-copy="context">PIBIC/CNPq · UFF · SBGames 2026</p>
+        <h1>Coin Rush</h1>
+      </div>
     </div>
+    <p class="guide" data-copy="guide">Move with WASD, the arrow keys or the touch controls. Dash with Space or Shift. Collect a coin and inspect the session in the Manager below.</p>
+
+    <div class="runtime" id="runtime">
+      <div id="launch-panel" class="launch-panel">
+        <div class="preview-stack">
+          <figure class="preview-shot">
+            <img src="partida.png" alt="Coin Rush gameplay arena running in Godot 4" width="1086" height="724" fetchpriority="high">
+            <figcaption data-copy="previewGame">Top viewport: original Coin Rush gameplay</figcaption>
+          </figure>
+          <figure class="preview-shot">
+            <img src="grafo.png" alt="PinGODOT Manager displaying the live provenance graph below the game" width="1086" height="545" loading="lazy">
+            <figcaption data-copy="previewManager">Bottom panel: live PinGODOT Manager graph &amp; JSON export</figcaption>
+          </figure>
+        </div>
+        <div class="launch-body">
+          <h2 data-copy="launchTitle">Start the real Godot 4.6 Web runtime</h2>
+          <p data-copy="launchDesc">The game and PinGODOT Manager run locally in your browser inside one Godot WebAssembly runtime. Nothing is simulated: gameplay actions generate real provenance vertices, edges, and downloadable JSON.</p>
+          <p class="launch-meta" data-copy="launchMeta">On-demand download: ~9.8 MB compressed (~36 MiB WebAssembly engine). Cached automatically after the first load. Requires WebGL 2 and WebAssembly.</p>
+          <div class="launch-actions">
+            <button id="launch-game" class="primary" type="button" data-copy="launchBtn">Launch Coin Rush</button>
+            <a id="explorer-alt" class="secondary-link" href="../#explorer" data-copy="explorerAlt">Explore trace without WebGL</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="fallback-panel" class="fallback-panel" role="region" aria-labelledby="fallback-heading" hidden>
+        <div class="fallback-header">
+          <h2 id="fallback-heading" data-copy="fallbackTitle">WebGL 2 or WebAssembly is not available in this browser</h2>
+          <p id="fallback-reason" data-copy="fallbackDesc">The live Coin Rush runtime uses Godot 4.6 Web export, which requires WebGL 2 and WebAssembly. You can inspect real exported gameplay graphs immediately in the Trace Explorer without WebGL.</p>
+        </div>
+        <div class="preview-stack">
+          <figure class="preview-shot">
+            <img src="partida.png" alt="Coin Rush gameplay arena running in Godot 4" width="1086" height="724" loading="lazy">
+            <figcaption data-copy="previewGame">Top viewport: original Coin Rush gameplay</figcaption>
+          </figure>
+          <figure class="preview-shot">
+            <img src="grafo.png" alt="PinGODOT Manager displaying the live provenance graph below the game" width="1086" height="545" loading="lazy">
+            <figcaption data-copy="previewManager">Bottom panel: live PinGODOT Manager graph &amp; JSON export</figcaption>
+          </figure>
+        </div>
+        <div class="launch-actions">
+          <a id="fallback-explorer" class="primary" href="../#explorer" data-copy="fallbackCta">Open Trace Explorer (no WebGL required)</a>
+          <button id="retry-check" type="button" data-copy="retryCheck">Check browser support again</button>
+        </div>
+      </div>
+
+      <div id="loading" class="loading-bar" role="status" aria-live="polite" hidden>
+        <div class="loading-row">
+          <span id="loading-text" data-copy="loading">Loading Godot 4.6 runtime…</span>
+          <span id="loading-percent" class="loading-percent">0%</span>
+        </div>
+        <progress id="load-progress" max="100" value="0" aria-labelledby="loading-text"></progress>
+      </div>
+
+      <div id="error-panel" class="error-panel" role="alert" hidden>
+        <p id="error-message"></p>
+        <div class="launch-actions">
+          <button id="retry-game" class="primary" type="button" data-copy="retryBtn">Try again</button>
+          <a id="error-explorer" class="secondary-link" href="../#explorer" data-copy="explorerAlt">Explore trace without WebGL</a>
+        </div>
+      </div>
+
+      <div id="runtime-toolbar" class="runtime-toolbar" hidden>
+        <span class="toolbar-note" data-copy="toolbarNote">Godot 4.6 active · Top: Coin Rush · Bottom: PinGODOT Manager</span>
+        <div class="toolbar-actions">
+          <button id="fullscreen-btn" type="button" data-copy="fullscreen">Full screen</button>
+          <button id="reload-btn" type="button" data-copy="reload">Reload runtime</button>
+        </div>
+      </div>
+
+      <div id="frame-slot"></div>
+    </div>
+
     <section class="credits" aria-labelledby="technical">
-      <h2 id="technical" data-copy="technical">About the demonstration</h2>
-      <p data-copy="details">The game and the Manager share a Godot runtime. The graph remains available after a round ends. Starting a new round or resetting capture clears the session. The desktop editor provides the Inspector and source instrumentation tools.</p>
-      <p data-copy="requirements">Requires WebGL 2 and WebAssembly. Landscape mode or full screen makes the game easier to control on small screens.</p>
-      <p class="credit-links"><a href="https://gems-uff.github.io/ping/" data-copy="team">Institutional project and team</a><a href="LICENSE-PinG.txt" data-copy="ping">PinG license</a><a href="LICENSE-Godot.txt" data-copy="godot">Godot license</a><a href="COPYRIGHT-Godot.txt" data-copy="notices">Third-party notices</a></p>
+      <h2 id="technical" data-copy="technical">About the demonstration &amp; research</h2>
+      <p data-copy="details">The game and the Manager share one Godot runtime: Coin Rush runs in the upper SubViewport and PinGODOT Manager occupies the lower panel. The graph stays available after victory or defeat. Starting a new round or resetting capture clears the session. The desktop editor provides the Inspector and source instrumentation tools.</p>
+      <p data-copy="researchLine">Developed during PIBIC/CNPq undergraduate research at Universidade Federal Fluminense (UFF, 2024–2025) under Prof. Troy Costa Kohwalter. First-author paper at SBGames 2026: PinGA: Semi-Automated Provenance Instrumentation for Digital Games (DOI 10.5753/sbgames.2026.25552).</p>
+      <p data-copy="authorshipLine">Original GDScript provenance core and PinGODOT Manager were contributed via PR gems-uff/ping#6. The Web SubViewport separation, touch controls, on-demand launcher, and WebGL 2 fallback in this showcase were built with AI assistance, preserving the original game, JSON format, and licenses.</p>
+      <p class="credit-links">
+        <a href="https://doi.org/10.5753/sbgames.2026.25552" data-copy="paperDoi">SBGames 2026 paper (DOI)</a>
+        <a href="https://sol.sbc.org.br/index.php/sbgames/article/view/45409" data-copy="paperSbc">SBC OpenLib</a>
+        <a href="https://github.com/gems-uff/ping/pull/6" data-copy="prLink">Merged PR (gems-uff/ping#6)</a>
+        <a href="https://gems-uff.github.io/ping/" data-copy="team">Institutional project and team</a>
+        <a href="LICENSE-PinG.txt" data-copy="ping">PinG license</a>
+        <a href="LICENSE-Godot.txt" data-copy="godot">Godot license</a>
+        <a href="COPYRIGHT-Godot.txt" data-copy="notices">Third-party notices</a>
+      </p>
     </section>
   </main>
 </body>
